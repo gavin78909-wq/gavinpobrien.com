@@ -1,20 +1,21 @@
 // To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
 // Without one, the page says the video is coming soon.
-// facts is optional: only use it for real numbers.
+// facts is optional: only use it for numbers that were measured.
+// toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
   closet: {
-    title: 'A closet that dresses me',
-    band: 'closet',
-    intro: 'I photographed my clothes. Claude turned the photos into clean store pictures, learned what goes with what, and now picks my outfit from the weather and the day.',
+    title: 'What should I wear?',
+    name: 'My closet',
+    toy: 'closet',
+    intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
-    art: '<img src="img/zip.webp" alt="Navy quarter-zip"><img src="img/chinos.webp" alt="Khaki chinos"><img src="img/boots.webp" alt="Brown suede boots">',
-    facts: [['43', 'pieces of my own clothing in it'], ['29 min', 'from first message to all 43 on a working site'], ['+311', 'new strong outfits from one white oxford shirt, by its own rules']],
+    facts: [['29 min', 'from first message to all 43 on a working site'], ['+311', 'new strong outfits from one white oxford shirt, by its own rules']],
     need: 'You need a computer, your phone camera and a paid Claude plan that includes Claude Code. No coding.',
     steps: [
       ['Photograph your clothes', 'One piece per photo, front facing, in daylight, on a plain floor or bed. Put them all in one folder on your computer. Ten pieces is enough to start.', ''],
       ['Make the catalog', 'Open Claude Code in that folder and paste this. It asks before it guesses.', 'This folder has photos of my clothes, one piece per photo. I have never coded, so explain things simply.\n\nLook at every photo. Make a list with the name, type, main color, fabric, how warm it is from 1 to 5, and how dressy it is from 1 to 5. Cut each piece out of its background. Never change or delete my original photos.\n\nThen build me a simple website that runs on this computer and shows every piece in a grid. If you are not sure what something is, ask me.'],
-      ['Teach it to pick outfits', 'This is the part that makes it useful.', 'Add a Today page that picks one outfit for me from my real clothes.\n\nUse the weather in [YOUR CITY] from a free service that needs no key. Weekdays are for work and weekends are casual. Weather comes first, then the occasion, then colors that go together. Do not repeat an outfit from the last two weeks.\n\nShow the outfit, one line on why you picked it, and a button for another option.'],
+      ['Teach it to pick outfits', 'This is the part that makes it useful.', 'Add a Today page that picks one outfit for me from my own clothes.\n\nUse the weather in [YOUR CITY] from a free service that needs no key. Weekdays are for work and weekends are casual. Weather comes first, then the occasion, then colors that go together. Do not repeat an outfit from the last two weeks.\n\nShow the outfit, one line on why you picked it, and a button for another option.'],
       ['Ask what is missing', 'Now the closet can tell you what is worth buying.', 'Using the same outfit rules, work out which one piece of clothing I do not own would add the most new outfits. Try different types and colors. Show me the top five with the number of new outfits each one adds.'],
       ['Share it, if you want to', 'It only runs on your computer until you do this.', 'I want to share a view-only copy of my closet online for free. Before you publish anything, list exactly what other people would be able to see, leave out sizes, my location and notes about condition, and wait for me to say yes.'],
     ],
@@ -23,10 +24,10 @@ const PROJECTS = {
   },
   training: {
     title: 'Train hard or take it easy?',
-    band: 'training',
-    intro: 'My sleep, heart rate, runs and lifts were spread over different apps. Now one page puts them together, tells me how hard to go, and keeps my race plan up to date.',
+    name: 'My training dashboard',
+    toy: 'training',
+    intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
-    art: '<img class="phone" src="img/today.jpg" alt="My Today screen: readiness 84 out of 100, push">',
     reel: 'DhMP3jzNiBg',
     need: 'You need a Garmin watch, a computer, a free GitHub account and a paid Claude plan that includes Claude Code. No coding.',
     steps: [
@@ -40,11 +41,11 @@ const PROJECTS = {
     credit: 'The numbers in the picture are my own, from December 2026. The page you can try uses sample data. Not affiliated with Garmin.',
   },
   pint: {
-    title: 'Every $5 beer I could find in New York',
-    band: 'pint',
-    intro: 'Going out here is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
-    soon: 'Coming to the App Store. It is with Apple for review.',
-    art: '<img src="img/pint-icon.svg" class="icon" alt="Five Dollar Pint app icon, a beer glass with a city skyline for foam">',
+    title: 'Where can I get a $5 beer?',
+    name: 'Five Dollar Pint',
+    toy: 'pint',
+    intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
+    soon: 'It is with Apple for review, so it is not in the App Store yet.',
     facts: [['679', 'places in the data'], ['555', 'with a beer at $5 or less or a cocktail at $10 or less'], ['11 days', 'from the first line of code to first sending it to Apple']],
     need: 'You need a computer, a phone and a paid Claude plan that includes Claude Code. Trying it on your own phone is free. Putting an app on the App Store needs a paid Apple developer account.',
     steps: [
@@ -56,10 +57,14 @@ const PROJECTS = {
     wrong: ['It started as a map of happy hours, free museums and cheap eats. It got better when it only did cheap drinks.', 'Apple asked for more information and a recording from a real iPhone.', 'The first full check flagged 44 places. I kept 37 as they were, fixed two and removed two. Three could not be confirmed.'],
     credit: 'For adults 21 and older. Please drink responsibly.',
   },
+  gym: {
+    title: 'Am I getting stronger?',
+    name: 'Progressive Overload',
+    toy: 'gym',
+    intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
+    link: ['Get it on the App Store', 'https://apps.apple.com/app/id6759585621'],
+    more: [['Use it on the web', 'https://progressiveoverloadapp.com/'], ['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
+  },
 };
-// Real entries from the app's data, with the date each was last checked.
-const DEALS = [['$2', 'Heavy Woods, Bushwick', 'High Life cans, every day 3 to 8 PM'], ['$3', 'Break Bar and Billiards, Astoria', 'Bottled beer, every day 4 to 8 PM'], ['$3', 'Inwood Bar & Grill, Inwood', 'Drafts, Tuesday to Friday 3 to 7 PM'], ['$3', 'High Dive, Park Slope', 'PBR, weekdays 3 to 8 PM']];
-const DEALS_CHECKED = 'Last checked December 20, 2026. Prices change, so ask before you order.';
-
 // Reels on the home page: the code from the Instagram link, and a short title.
 const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];

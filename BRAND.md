@@ -3,11 +3,14 @@
 Read this before changing the design.
 
 - **For:** people who want to build with AI and have never coded, plus athletic people who like AI.
-- **Idea:** show what I asked for next to what I got.
+- **Idea:** a shelf. Each project is one object standing on a black board, with the question it answers. Tap it and it opens with something to play with. Everything else waits behind a row with a plus.
+- **Less on screen:** the home page should stay close to one phone screen. New details go behind a row, closed by default, with a label that says what is inside.
 - **Fonts:** Barlow Condensed 700 for headlines and big numbers. Barlow 400 to 600 for everything else.
-- **Colors:** set at the end of `style.css`. Page `#f6f3ed`, second background `#ece7dd`, text and buttons `#111`, lines `#cfc8ba`. White is only for request bubbles and form fields.
+- **Colors:** set at the top of `style.css`. Page `#f6f3ed`, second background `#ece7dd`, text and buttons `#111`, lines `#cfc8ba`. White is only for prompts and form fields.
 - **Color comes from the pictures,** not from the page. No colored sections.
+- **Toys must be true:** they use my own data or the same rules as the app. If the app's rule changes, change `toys.js` too.
+- **Motion:** one move only, the object going from the shelf to its page.
 - **Voice:** first person, short sentences, plain words, no em dashes. Only real numbers and real results.
 - **Pictures:** real clothes, real screens. Never show run maps, bedtimes, sizes or anything about money.
 - **Keyboard outline:** black on light backgrounds, off-white on the black footer.
-- **Check before publishing:** 1280 and 390 pixels wide, nothing scrolls sideways, every button has words that say what it does.
+- **Check before publishing:** in Safari as well as Chrome, at 1280, 390 and 320 pixels wide. Pictures keep their shape, nothing scrolls sideways, every button has words that say what it does.
