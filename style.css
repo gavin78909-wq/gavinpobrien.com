@@ -65,11 +65,11 @@ input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-colo
 /* Project pages: the object stands in front of a photo */
 .lead{--h:400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 48px;align-items:end;margin:0 var(--side);border-bottom:7px solid var(--ink)}
 .lead>.thing{order:2;border:0}.lead>div:last-child{padding:22px 0 34px}.lead h1{font-size:clamp(42px,5.6vw,76px);line-height:.95;margin-bottom:16px}.lead p{font-size:19px}
-.thing.training{background-position:50% 44%}.lead .training img{height:84%;margin:0 3% 0 auto}
+.thing.training{background-position:50% 44%}.lead .training{background-position:70% 0}.lead .training img{height:84%;margin:0 3% 0 auto}
 .store{display:inline-block;margin:6px 0}.made{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;font-weight:500}.made span{display:flex;align-items:center;gap:8px}.made span:first-child{color:var(--soft);font-weight:400}
 .screens{display:flex;gap:16px;padding:0 var(--side) 72px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--side)}.screens img{width:min(72vw,310px);border-radius:18px;scroll-snap-align:start}
 .in.me{max-width:none;display:grid;grid-template-columns:minmax(0,340px) minmax(0,600px);gap:24px 40px}.me>img{width:100%;border-radius:12px}
-.places{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}figure{margin:0}.places img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}figure{margin:0}.places img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .work{padding:40px var(--side) 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
 .btns{margin-bottom:28px}.btns .btn{width:100%}.credit{margin-top:20px;font-size:15px;color:var(--soft)}
 .toy{background:var(--alt);border-radius:18px;padding:26px}.toy .go{width:100%;margin-top:18px}.toy strong{font-size:20px;display:block;line-height:1.25}.toy .hint{font-size:15px;color:var(--soft);margin-top:16px}

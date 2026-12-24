@@ -1,7 +1,7 @@
 // To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
 // Without one, the page says the video is coming soon.
 // facts is optional: only use it for numbers that were measured.
-// photo is the picture behind the object at the top. made is the "Built with" list. icon is the app's own icon. All in img/.
+// photo is the picture behind the object. top is optional: a different picture for the project's own page. made is the "Built with" list. icon is the app's own icon. All in img/.
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
@@ -30,6 +30,7 @@ const PROJECTS = {
     name: 'My training dashboard',
     toy: 'training',
     photo: 'run.webp',
+    top: 'triathlon.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
     intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
