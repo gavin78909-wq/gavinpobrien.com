@@ -4,7 +4,7 @@ html{scroll-padding-top:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
 h1{font-size:clamp(42px,6vw,76px)}h2{font-size:clamp(34px,4.2vw,54px)}h3{font-size:27px}
-p{margin:14px 0;max-width:60ch;text-wrap:pretty}img{max-width:100%;display:block}a{color:inherit}
+p{margin:14px 0;max-width:60ch;text-wrap:pretty}img{max-width:100%;height:auto;display:block}a{color:inherit}
 :focus-visible{outline:3px solid #111;outline-offset:3px}footer :focus-visible{outline-color:#f6f3ed}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:6px 5vw;background:var(--red);color:#fff}
 .logo{font-size:26px;text-decoration:none;padding:10px 0}
@@ -18,7 +18,7 @@ nav{display:flex;gap:4px 22px;flex-wrap:wrap}nav a{padding:10px 0;text-decoratio
 .closet{background:#e2b26e;color:#1b1d2a}.training{background:#1f2b50;color:#fff}.pint{background:#006bb6;color:#fff}
 .training .btn,.pint .btn{background:#fff;color:#1b1d2a}
 .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2%;align-items:center}.rail img{width:100%;max-height:260px;object-fit:contain}
-.phones{display:flex;gap:28px;justify-content:center;max-height:440px;margin-bottom:calc(clamp(40px,6vw,84px)*-1);overflow:hidden}.phones img{width:min(44%,230px);height:max-content;border:6px solid #0c0f1c;border-radius:28px}.phones img+img{margin-top:54px}
+.phones{display:flex;gap:28px;justify-content:center;max-height:440px;margin-bottom:calc(clamp(40px,6vw,84px)*-1);overflow:hidden}.phones img{width:min(44%,230px);height:auto;align-self:flex-start;border:6px solid #0c0f1c;border-radius:28px}.phones img+img{margin-top:54px}
 .board{list-style:none;margin:0;padding:0}.board li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 14px;align-items:center;padding:9px 0;border-bottom:1px solid #ffffff55}.board b{font:700 42px/1 'Barlow Condensed',sans-serif;color:#ffb35c}.board span{line-height:1.35}.board small{display:block;font-size:15px}.board .note{display:block;border:0;font-size:14px}
 .overload{background:#101417;color:#fff;grid-template-columns:128px minmax(0,1fr)}.overload img{border-radius:28px}.overload .btn{background:#1fdcb8;color:#101417}
 footer{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:28px 5vw;background:#14151c;color:#fff}footer a{padding:8px 0}footer .logo{margin-right:auto}
