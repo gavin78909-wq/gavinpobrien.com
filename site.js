@@ -11,31 +11,33 @@ const THINGS = {
 };
 const logo = (file, size = 22) => `<img src="img/logos/${file}" alt="" width="${size}" height="${size}">`;
 const thing = (n, photo = PROJECTS[n].photo) => `<span class="thing ${n}" style="background-image:url(img/photos/${photo})">${THINGS[n]}</span>`;
-const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].title}</strong><small>${PROJECTS[n].icon ? logo(PROJECTS[n].icon, 26) : ''}${PROJECTS[n].name}</small></span></a></li>`).join('')}</ul>`;
+const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].title}</strong><small>${PROJECTS[n].icon ? logo(PROJECTS[n].icon, 24) : ''}${PROJECTS[n].name}</small></span></a></li>`).join('')}</ul>`;
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
-const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}<small>${hint}</small></span></summary><div class="in">${inside}</div></details>`;
+const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
 
 const guide = p => `<p>${p.need} Change anything in [BRACKETS] to your own. If you get stuck, paste the error back and ask Claude to fix it.</p>
 <div class="guide">${p.steps.map(([h, t, q], i) => `<section${i ? ' hidden' : ''}><h3 tabindex="-1">${h}</h3><p>${t}</p>${q ? `<div class="prompt"><pre>${q}</pre><button type="button" class="btn copy">Copy prompt</button></div>` : ''}</section>`).join('')}
 <div class="turn"><button type="button" data-turn="-1" disabled>Back</button><span>Step 1 of ${p.steps.length}</span><button type="button" data-turn="1">Next</button></div></div>`;
 
-const page = (n, p) => `<section class="lead">${thing(n, p.top)}<div><h1 tabindex="-1">${p.title}</h1><p>${p.intro}</p></div></section>
+const action = p => `<div class="act">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<a class="btn" href="#testers">Test it before it's out</a><small>${p.soon}</small>`}</div>`;
+const page = (n, p) => `<section class="lead">${thing(n, p.top)}<div><h1 tabindex="-1">${p.title}</h1><p>${p.intro}</p>${action(p)}</div></section>
 <div class="work"><section class="toy ${p.toy}" id="toy" aria-label="Try it"></section>
-<section class="rest"><div class="btns">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<p>${p.soon}</p><a class="btn" href="#testers">Test it before it's out</a>`}</div>
-<div class="rows">${p.steps ? row('Build your own', `${p.steps.length} steps with prompts to copy`, guide(p), 'build') : ''}${p.reel ? row('Watch the video', 'How I made it, on Instagram', reel(p.reel, p.title)) : ''}${p.wrong ? row('What went wrong', 'The parts that broke on me', `<ul>${p.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`) : ''}${p.facts ? row('The numbers', 'What came out of it', `<dl>${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`) : ''}${(p.more || []).map(([t, u]) => `<a class="row" href="${u}">${t}</a>`).join('')}</div>
+<section class="rest"><div class="rows">${p.steps ? row('Build your own', `${p.steps.length} steps with prompts to copy`, guide(p), 'build') : ''}${p.reel ? row('Watch the video', 'How I made it, on Instagram', reel(p.reel, p.title)) : ''}${p.wrong ? row('What went wrong', 'The parts that broke on me', `<ul>${p.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`) : ''}${p.facts ? row('The numbers', 'What came out of it', `<dl>${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`) : ''}${(p.more || []).map(([t, u]) => `<a class="row" href="${u}">${t}</a>`).join('')}</div>
 <p class="made"><span>Built with</span>${p.made.map(([t, f]) => `<span>${logo(f)}${t}</span>`).join('')}</p>
 ${p.credit ? `<p class="credit">${p.credit}</p>` : ''}</section></div>
 ${p.screens ? `<section class="screens" aria-label="Screens from the app" tabindex="0">${p.screens.map(([f, alt]) => `<img src="img/${f}" alt="${alt}" width="488" height="1060" loading="lazy">`).join('')}</section>` : ''}
 <nav class="others" aria-label="Other projects"><h2>What else is on the shelf</h2>${shelf(names.filter(x => x !== n))}</nav>`;
 
-let was = '';
+let was = '', homeY = 0;
+history.scrollRestoration = 'manual'; // so going back lands where you left the shelf
 const draw = () => {
   const id = location.hash.slice(1), p = Object.hasOwn(PROJECTS, id) && PROJECTS[id], from = was;
+  if (p && !from) homeY = scrollY;
   was = p ? id : '';
-  $('front').hidden = !!p; $('project').hidden = !p; $('back').hidden = !p; $('foot').hidden = !p; // home already has the social buttons at the top
-  document.title = p ? `${p.title} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : title;
+  $('front').hidden = !!p; $('project').hidden = !p; $('back').hidden = !p; $('foot').hidden = !p; $('homefoot').hidden = !!p; // home already has the social buttons at the top
+  document.title = p ? `${p.title.replaceAll('\u00a0', ' ')} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : title;
   document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
-  scrollTo(0, 0);
+  scrollTo(0, p ? 0 : from ? homeY : scrollY);
   if (p) {
     $('project').innerHTML = page(id, p); TOYS[p.toy]($('toy'));
     $('project').querySelector('.lead .thing').classList.add('fly');
@@ -44,7 +46,7 @@ const draw = () => {
   }
   if (from) { const back = $('things').querySelector(`[data-to=${from}]`); back.firstElementChild.classList.add('fly'); back.focus({preventScroll: true}); }
   const open = ['about', 'watch', 'testers'].includes(id) && $(id);
-  if (open) { open.open = true; open.scrollIntoView(); }
+  if (open) { open.open = true; open.scrollIntoView(); if (from) open.querySelector('summary').focus({preventScroll: true}); }
 };
 // Tapping a thing on the shelf carries it to the top of its page. Older browsers just switch.
 let ready = false;
@@ -78,13 +80,13 @@ $('project').addEventListener('click', async e => {
   }
   if (!b.classList.contains('copy')) return;
   const pre = b.previousElementSibling;
-  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; }
+  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = 'Copied'; $('said').textContent = 'Prompt copied'; }
   catch { getSelection().selectAllChildren(pre); b.textContent = 'Selected, now copy it'; }
-  setTimeout(() => b.textContent = 'Copy prompt', 2000);
+  setTimeout(() => { b.textContent = 'Copy prompt'; $('said').textContent = ''; }, 2000);
 });
 
 // Tester signups go to a Google Form in Gavin's account. Google doesn't let the page read its reply,
-// so "You're in" means the email was sent without a connection error.
+// so "Sent" means it left without a connection error.
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScXUW2p8305o69WRz33yfWjptN3zPXA30_olbizbyRvtEopLQ/formResponse';
 $('join').addEventListener('submit', async e => {
   e.preventDefault();
@@ -93,7 +95,7 @@ $('join').addEventListener('submit', async e => {
   button.disabled = true; say.textContent = 'Sending...';
   try {
     await fetch(FORM, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({'entry.1273487628': $('email').value.trim(), 'entry.117408343': apps.join(', ')})});
-    say.textContent = "You're in. I'll email you when there's a version to try."; $('email').value = '';
+    say.textContent = "Sent, thank you. I'll email you when there's a version to try."; $('email').value = '';
   } catch { say.textContent = "That didn't send. Check your connection and try again."; }
   button.disabled = false;
 });

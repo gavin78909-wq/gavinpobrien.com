@@ -17,15 +17,15 @@ const LOOKS = [
 // A small sample from the Five Dollar Pint data, checked in December 2026: [price, place, beer, when].
 const BARS = {
   "Astoria": [["$3", "Break Bar and Billiards", "Bottle beer", "Every day, 4 to 8 PM"], ["$4", "Wylie's Astoria", "Select cans", "Weekdays, 4 to 7 PM"], ["$5", "The Rabbit Hole", "House beers", "Weekdays, 5 to 8 PM"]],
-  "Bed-Stuy": [["$4", "Secret Pour", "Beers", "Every day, 4 to 8 PM"], ["$5", "Lavender Room", "Beer", "Tue to Fri, 4 to 7 PM"], ["$5", "Tulum Brooklyn", "Beer", "Every day, 3 to 7 PM"]],
+  "Bed-Stuy": [["$4", "Secret Pour", "Beers", "Every day, 4 to 8 PM"], ["$5", "Lavender Room", "Beer", "Tue to Fri, 4 to 7 PM"]],
   "Bushwick": [["$2", "Heavy Woods", "Miller High Life cans", "Every day, 3 to 8 PM"], ["$3", "The Three Diamond Door", "Miller High Life draft", "Every day, 2 to 6 PM"], ["$5", "Witching Hour", "Corona", "Every day, 5 to 8 PM"]],
   "Chelsea": [["$4", "Tia Pol", "Estrella Galicia", "Tue to Fri, 3 to 6 PM"]],
   "East Village": [["$5", "Phebe's Tavern", "Bottled beers", "Weekdays, 4 to 8 PM"], ["$5", "The Immigrant", "Pints", "Every day, 4 to 6 PM"]],
   "Fort Greene": [["$5", "Walter's", "Carlsberg", "Mon to Thu, 4 to 6 PM"], ["$5", "FancyFree", "House lager", "Weekdays, 2 to 6 PM"], ["$5", "Fritz", "Beers", "Every day, 4 to 6 PM"]],
   "Greenpoint": [["$2", "Casanova Restaurant", "Domestic beer", "Weekdays, 4 to 7 PM"], ["$4", "Lovebirds Wine Bar + Bistro", "Narragansett Lager", "Tue only, 4 to 7 PM"], ["$5", "Radio Star", "Dutchess Ales lager", "Every day, 4 to 6 PM"]],
   "Greenwich Village": [["$5", "Triona's West", "Coors Light or Miller Lite draft", "Weekdays, 2 to 7 PM"], ["$5", "Josie Woods Pub", "Bud Light", "Weekdays, 3 to 7 PM"], ["$5", "The Grey Dog (University Pl)", "Michigan Lager", "Every day, 4 to 6:30 PM"]],
-  "Harlem": [["$5", "Los 3 Charros", "Beer", "Weekdays, 3 to 6 PM"], ["$5", "Harlem Nights", "Select beers", "Every day, 5 to 7 PM"], ["$5", "Sylvia's", "Budweiser, Bud Light, Corona", "Weekdays, 3 to 7 PM"]],
-  "Hell's Kitchen": [["$3", "Bareburger", "Select drafts", "Weekdays, 12 to 6 PM"], ["$4", "Gossip Bar & Restaurant", "Domestic beers", "Weekdays, 4 to 7 PM"], ["$4", "Bar Lola", "Miller High Life Minis", "Mon to Thu, 4 to 6 PM"]],
+  "Harlem": [["$5", "Los 3 Charros", "Beer", "Weekdays, 3 to 6 PM"], ["$5", "Sylvia's", "Budweiser, Bud Light, Corona", "Weekdays, 3 to 7 PM"]],
+  "Hell's Kitchen": [["$4", "Gossip Bar & Restaurant", "Domestic beers", "Weekdays, 4 to 7 PM"], ["$4", "Bar Lola", "Miller High Life Minis", "Mon to Thu, 4 to 6 PM"]],
   "Inwood": [["$3", "Inwood Bar & Grill", "Drafts", "Tue to Fri, 3 to 7 PM"], ["$4", "Tryon Public House", "PBR tall boy", "Weekdays, 3 to 7 PM"], ["$5", "Republica", "Beers", "Weekdays, 4 to 8 PM"]],
   "Jackson Heights": [["$3", "Oceanic Boil", "Beer", "Weekdays, 4 to 7 PM"]],
   "Kips Bay": [["$5", "Patrizia's of 2nd Avenue", "Drafts", "Every day, 4 to 6 PM"], ["$5", "Leonetta", "Stella pony", "Weekdays, 4 to 6 PM"], ["$5", "Banter NYC", "Draft beer", "Mon to Sat, 3 to 7 PM"]],

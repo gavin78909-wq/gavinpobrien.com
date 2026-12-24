@@ -5,12 +5,12 @@ const TOYS = {
     const kinds = [...new Set(LOOKS.map(l => l[0]))], at = {};
     let kind = kinds[0];
     box.innerHTML = `<div class="pick" role="group" aria-label="Where are you going?">${kinds.map(k => `<button type="button" data-kind="${k}">${k}</button>`).join('')}</div>
-<div class="lay"></div><div class="say" role="status"></div><button type="button" class="btn go">Show me another outfit</button>`;
+<div class="lay"></div><div class="say" role="status"></div><button type="button" class="btn line go">Show me another outfit</button>`;
     const draw = () => {
       const list = LOOKS.filter(l => l[0] === kind), [, temp, name, note, pieces] = list[(at[kind] || 0) % list.length];
       const pics = spot => pieces.filter(p => p[0] === spot).map(([, pic, alt, w, h]) => `<img src="img/closet/${pic}.webp" alt="${alt}" width="${w}" height="${h}">`).join('');
       box.querySelector('.lay').innerHTML = `<div class="tops n${pieces.filter(p => p[0] === 'top').length}">${pics('top')}</div><div class="low">${pics('pants')}${pics('shoes')}</div>`;
-      box.querySelector('.say').innerHTML = `<strong>${name}, for about ${temp}°</strong><p>${note}</p>`;
+      box.querySelector('.say').innerHTML = `<strong>${name}, for about\u00a0${temp}°F</strong><p>${note}</p>`;
       box.querySelectorAll('[data-kind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
     };
     box.addEventListener('click', e => {
@@ -28,7 +28,7 @@ const TOYS = {
     const words = ['Good', 'So-so', 'Bad'], points = [100, 62, 25];
     const lines = {'Push': 'A hard session is fine today.', 'Maintain': 'Train as planned, nothing extra.', 'Train easy': 'Keep it short and easy.', 'Rest': 'Rest, or move very lightly.'};
     box.innerHTML = `<div class="score"><b></b><div role="status"><strong></strong><p></p></div></div>
-<ul class="signs">${signs.map(([n], i) => `<li><button type="button" data-i="${i}"><span>${n}</span><em></em><i aria-hidden="true"><u></u><u></u><u></u></i></button></li>`).join('')}</ul><p class="hint">This was my morning on December 23, after three short nights. Tap any line to change it.</p>`;
+<ul class="signs">${signs.map(([n], i) => `<li><button type="button" data-i="${i}"><span>${n}</span><em></em><i aria-hidden="true"><u></u><u></u><u></u></i></button></li>`).join('')}</ul><p class="hint">This was my morning on December 23, 2026, after three short nights. Tap any line to change it.</p>`;
     const draw = () => {
       const bad = signs.filter(s => s[2] === 2), body = signs.slice(0, 2).filter(s => s[2] === 2).length;
       const verdict = bad.length >= 3 ? 'Rest' : bad.length === 2 ? 'Train easy' : body === 1 ? 'Maintain' : 'Push';
@@ -48,7 +48,7 @@ const TOYS = {
   pint(box) {
     let n = 0;
     box.innerHTML = `<label for="hood">Where are you?</label><select id="hood">${Object.keys(BARS).map(a => `<option${a === 'Bushwick' ? ' selected' : ''}>${a}</option>`).join('')}</select>
-<div class="tab" role="status"></div><button type="button" class="btn go">Find another one</button><p class="hint">A small sample from the app, checked in December 2026. Prices change, so ask before you order.</p>`;
+<div class="tab" role="status"></div><button type="button" class="btn line go">Find another one</button><p class="hint">A small sample from the app, checked in December 2026. Prices change, so ask before you order.</p>`;
     const hood = box.querySelector('select'), go = box.querySelector('.go');
     const draw = () => {
       const list = BARS[hood.value], [price, place, beer, when] = list[n % list.length];
@@ -64,7 +64,7 @@ const TOYS = {
   // the least extra work that still beats your last set.
   gym(box) {
     const val = {weight: 135, reps: 9}, step = {weight: 5, reps: 1}, max = {weight: 500, reps: 12}, min = {weight: 45, reps: 5};
-    box.innerHTML = `<p class="ask">What did you lift last time?</p>${['weight', 'reps'].map(k => `<div class="dial"><span>${k === 'weight' ? 'Pounds' : 'Reps'}</span><button type="button" data-k="${k}" data-d="-1" aria-label="Less ${k}">−</button><output id="${k}"></output><button type="button" data-k="${k}" data-d="1" aria-label="More ${k}">+</button></div>`).join('')}
+    box.innerHTML = `<p class="ask">What did you lift last time?</p>${['weight', 'reps'].map(k => `<div class="dial"><span>${k === 'weight' ? 'Pounds' : 'Reps'}</span><button type="button" data-k="${k}" data-d="-1" aria-label="${k === 'weight' ? 'Less weight' : 'Fewer reps'}">−</button><output id="${k}"></output><button type="button" data-k="${k}" data-d="1" aria-label="More ${k}">+</button></div>`).join('')}
 <div class="next-set" role="status"><span>Next time</span><b></b><p>The smallest step that still beats your last set.</p></div>`;
     const draw = () => {
       const [w, r] = nextSet(val.weight, val.reps);

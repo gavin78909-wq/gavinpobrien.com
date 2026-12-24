@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gavinpobrien.com/sitemap.xml
