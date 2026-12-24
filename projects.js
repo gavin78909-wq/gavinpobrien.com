@@ -1,5 +1,6 @@
 // To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
 // Without one, the page says the video is coming soon.
+// facts is optional: only use it for real numbers.
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
   closet: {
@@ -27,7 +28,6 @@ const PROJECTS = {
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
     art: '<img class="phone" src="img/today.jpg" alt="My Today screen: readiness 84 out of 100, push">',
     reel: 'DhMP3jzNiBg',
-    facts: [['1 page', 'for sleep, heart rate, runs, lifts and the race'], ['Daily', 'is how often it is built to update'], ['30 min', 'is the setup time to plan for, using my template']],
     need: 'You need a Garmin watch, a computer, a free GitHub account and a paid Claude plan that includes Claude Code. No coding.',
     steps: [
       ['Copy my template', 'GitHub is a free site that stores project files. Open <a href="https://github.com/gavin78909-wq/athlete-dashboard">my template</a>, choose Use this template, then Create a new repository. Pick Private.', ''],
