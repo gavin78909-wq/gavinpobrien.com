@@ -32,7 +32,7 @@ let was = '';
 const draw = () => {
   const id = location.hash.slice(1), p = Object.hasOwn(PROJECTS, id) && PROJECTS[id], from = was;
   was = p ? id : '';
-  $('front').hidden = !!p; $('project').hidden = !p; $('back').hidden = !p;
+  $('front').hidden = !!p; $('project').hidden = !p; $('back').hidden = !p; $('foot').hidden = !p; // home already has the social buttons at the top
   document.title = p ? `${p.title} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : title;
   document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
   scrollTo(0, 0);
