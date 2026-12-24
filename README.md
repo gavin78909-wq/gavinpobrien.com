@@ -7,7 +7,8 @@ My personal site: things I built with AI and how to build your own. Plain HTML, 
 - `index.html`: the home page. `style.css`: the look. `site.js`: the shelf, the pages and the copy buttons.
 - `fonts/`: Barlow, free to use (license inside).
 - `404.html`, `robots.txt`, `sitemap.xml`: the wrong-link page and what Google reads.
-- `closet/`, `training/`, `pint/`, `gym/`: short links for reels, such as gavinpobrien.com/closet.
+- Add `/prompts` to a project link to open its guide, such as gavinpobrien.com/#closet/prompts.
+- `closet/`, `training/`, `pint/`, `gym/`, `prompts/`: short links for reels, such as gavinpobrien.com/closet.
 
 When you change a `.js` or `.css` file, raise the `?v=` number in `index.html`, so phones do not mix old and new files.
 

@@ -31,7 +31,7 @@ ${p.screens ? `<section class="screens" aria-label="Screens from the app" tabind
 let was = '', homeY = 0;
 history.scrollRestoration = 'manual'; // so going back lands where you left the shelf
 const draw = () => {
-  const id = location.hash.slice(1), p = Object.hasOwn(PROJECTS, id) && PROJECTS[id], from = was;
+  const [id, part] = location.hash.slice(1).split('/'), p = Object.hasOwn(PROJECTS, id) && PROJECTS[id], from = was;
   if (p && !from) homeY = scrollY;
   was = p ? id : '';
   $('front').hidden = !!p; $('project').hidden = !p; $('back').hidden = !p; $('foot').hidden = !p; $('homefoot').hidden = !!p; // home already has the social buttons at the top
@@ -42,10 +42,12 @@ const draw = () => {
     $('project').innerHTML = page(id, p); TOYS[p.toy]($('toy'));
     $('project').querySelector('.lead .thing').classList.add('fly');
     if (from !== id && ready) $('project').querySelector('h1').focus({preventScroll: true});
+    // #closet/prompts opens the guide straight away. Good for links in captions.
+    if (part === 'prompts' && p.steps) { const b = $('build'); b.open = true; b.scrollIntoView(); if (ready) b.firstElementChild.focus({preventScroll: true}); }
     return;
   }
   if (from) { const back = $('things').querySelector(`[data-to=${from}]`); back.firstElementChild.classList.add('fly'); back.focus({preventScroll: true}); }
-  const open = ['about', 'watch', 'testers'].includes(id) && $(id);
+  const open = ['about', 'watch', 'testers', 'prompts'].includes(id) && $(id);
   if (open) { open.open = true; open.scrollIntoView(); if (from) open.querySelector('summary').focus({preventScroll: true}); }
 };
 // Tapping a thing on the shelf carries it to the top of its page. Older browsers just switch.
@@ -58,6 +60,7 @@ const show = () => {
   document.startViewTransition(draw);
 };
 $('things').innerHTML = shelf(names);
+$('guides').innerHTML = GUIDES.map(([n, name]) => `<a class="row" href="#${n}/prompts"><span>${name}<small>${PROJECTS[n].steps.length} steps</small></span></a>`).join('');
 $('reels').innerHTML = REELS.map(([code, name]) => row(name, '', reel(code, name))).join('');
 addEventListener('hashchange', show); draw(); ready = true;
 
