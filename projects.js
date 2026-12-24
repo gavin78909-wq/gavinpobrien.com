@@ -42,7 +42,7 @@ const PROJECTS = {
   },
   pint: {
     title: 'Where can I get a $5 beer?',
-    name: 'Five Dollar Pint',
+    name: 'Five Dollar Pint (NYC\u00a0only)',
     toy: 'pint',
     intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
     soon: 'It is with Apple for review, so it is not in the App Store yet.',
