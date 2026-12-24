@@ -10,7 +10,7 @@ const page = p => `
 ${p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<strong>${p.soon}</strong><a class="btn" href="#testers" data-jump="testers">Test it early</a>`}<button type="button" id="jump">Get the prompts</button></div>
 </div>
 <div class="art">${p.art}</div></section>
-<dl class="facts">${p.facts.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
+${p.facts ? `<dl class="facts">${p.facts.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>` : ''}
 <section class="watch">${p.reel ? `<h2>Watch it</h2>${reel(p.reel, p.title)}` : `<h2>Video coming soon</h2><p>I'm still filming this one. <a href="https://www.instagram.com/gavinpobrien_/">Follow @gavinpobrien_</a> to catch it.</p>`}</section>
 <section class="steps" id="steps"><h2>Steal this</h2><p class="need">${p.need} Change anything in [BRACKETS] to your own. I adapted these from what I used, so if you get stuck, paste the error back and ask Claude to fix it.</p>
 ${p.steps.map(([h, t, q]) => `<div class="step"><div><h3>${h}</h3><p>${t}</p></div>${q ? `<div class="prompt"><pre>${q}</pre><button type="button" class="copy">Copy prompt</button></div>` : ''}</div>`).join('')}</section>
@@ -22,6 +22,7 @@ const show = () => {
   document.querySelectorAll('header nav a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('home').hidden = !!p || id === 'about'; $('project').hidden = !p; $('about').hidden = id !== 'about';
   if (p) $('project').innerHTML = page(p);
+  document.title = p ? `${p.title} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : "Gavin O'Brien";
   scrollTo(0, 0);
 };
 addEventListener('hashchange', show); show();

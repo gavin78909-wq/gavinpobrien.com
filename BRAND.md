@@ -9,4 +9,5 @@ Read this before changing the design.
 - **Color comes from the pictures,** not from the page. No colored sections.
 - **Voice:** first person, short sentences, plain words, no em dashes. Only real numbers and real results.
 - **Pictures:** real clothes, real screens. Never show run maps, bedtimes, sizes or anything about money.
+- **Keyboard outline:** black on light backgrounds, off-white on the black footer.
 - **Check before publishing:** 1280 and 390 pixels wide, nothing scrolls sideways, every button has words that say what it does.
