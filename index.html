@@ -7,50 +7,27 @@
 <meta property="og:image" content="https://gavinpobrien.com/img/preview.jpg">
 <meta property="og:url" content="https://gavinpobrien.com/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/icon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><a href="#home" class="logo">Gavin O'Brien</a><nav><a href="#closet">Closet</a><a href="#training">Training</a><a href="#pint">Pint</a><a href="https://apps.apple.com/app/id6759585621">Gym app</a><a href="#about">About</a></nav></header>
+<header><a href="#home" class="logo">Gavin O'Brien</a><a href="#home" id="back" hidden>Back to the shelf</a></header>
 
 <main id="home">
-<section class="hero asks"><div class="say"><h1>I build things with AI. Then I show you how.</h1><p>I'm Gavin, a CPA in New York with no coding background. Everything here started as me asking Claude for something I wanted.</p></div>
-<div class="cols"><a href="#closet"><blockquote>Pick one outfit for me from my real clothes.</blockquote><div class="res"><div class="flat"><img class="z" src="img/zip.webp" alt="Navy quarter-zip"><img class="o" src="img/oxford.webp" alt="Light blue oxford shirt"><img class="c" src="img/chinos.webp" alt="Khaki chinos"><img class="b" src="img/boots.webp" alt="Brown suede boots"></div></div><strong>My closet</strong></a><a href="#training"><blockquote>Set up my training dashboard.</blockquote><div class="res"><img class="tel" src="img/today.jpg" alt="My training dashboard: readiness 84 out of 100"></div><strong>My training dashboard</strong></a><a href="#pint"><blockquote>Make a map app of cheap drinks in New York.</blockquote><div class="res"><div class="cup"><svg viewBox="0 0 120 190" aria-hidden="true"><ellipse cx="66" cy="176" rx="52" ry="9" fill="#000" opacity=".12"/><path d="M12 14H108L94 170Q93 178 84 178H36Q27 178 26 170Z" fill="#fff" opacity=".35"/><path d="M17 42H103L91 166Q90 172 83 172H37Q30 172 29 166Z" fill="#ff9a1f"/><path d="M78 42H103L91 166Q90 172 83 172H70Z" fill="#e07800"/><path d="M14 24Q14 12 28 14Q36 4 50 11Q62 2 74 11Q88 5 94 15Q107 14 106 26V44Q98 54 88 46Q78 56 66 47Q52 57 42 47Q28 55 16 44Z" fill="#fff"/><path d="M32 62L39 152" stroke="#ffd08a" stroke-width="6" stroke-linecap="round"/></svg></div></div><strong>Five Dollar Pint</strong></a></div></section>
-
-<section class="band closet"><div><h2>A closet that dresses me</h2><p>43 real pieces of my clothing, an outfit every morning based on the weather, and a count of what each new piece would add.</p><a class="btn" href="#closet">See it and steal it</a></div>
-<div class="rail"><img src="img/jacket.webp" alt="Tan leather jacket"><img src="img/oxford.webp" alt="Light blue oxford shirt"><img src="img/jeans.webp" alt="Light wash jeans"><img src="img/cream.webp" alt="Cream sweatshirt"><img src="img/sneakers.webp" alt="White sneakers"></div></section>
-
-<section class="band training"><div><h2>Train hard or take it easy?</h2><p>My watch knows how I slept. This page turns it into a straight answer, plus a race plan.</p><a class="btn" href="#training">See it and steal it</a></div>
-<div class="phones"><img src="img/today.jpg" alt="My Today screen: readiness 84 out of 100, push"><img src="img/sleep.jpg" class="crop" alt="My sleep for the last seven nights, by stage"></div></section>
-
-<section class="band pint"><div><h2>Every $5 beer I could find in New York</h2><p>An iPhone map of beer for $5 or less and cocktails for $10 or less. Every deal shows where it came from.</p><a class="btn" href="#pint">See how it was built</a></div>
-<ul class="board" id="board"></ul></section>
-
-<section class="reels"><h2>From my Instagram</h2><div id="reels"></div><p><a href="https://www.instagram.com/gavinpobrien_/">Follow @gavinpobrien_</a> to see the next build.</p></section>
-
-<section class="band overload"><img src="img/overload.png" alt="" width="128" height="128"><div><h2>Progressive Overload, my gym app</h2><p>Log what you lift and it tells you what to hit next session. Free, with no paywall and no subscription.</p><div class="btns"><a class="btn" href="https://apps.apple.com/app/id6759585621">Get it on the App Store</a><a class="btn line" href="https://progressiveoverloadapp.com/">Use it on the web</a><a href="https://www.instagram.com/progressiveoverload_app/">Follow the app</a></div></div></section>
+<section class="hello"><h1>I build things with AI. Then I show you how.</h1><p>I'm a CPA in New York with no coding background. Tap something to try it and copy my prompts.</p></section>
+<div id="things"></div>
+<div class="rows">
+<details id="watch"><summary><span>Watch me build<small>Videos from my Instagram</small></span></summary><div class="in"><div class="rows" id="reels"></div><p><a href="https://www.instagram.com/gavinpobrien_/">Follow @gavinpobrien_</a> to see the next build.</p></div></details>
+<details id="testers"><summary><span>Try my next apps first<small>Help me find what's broken</small></span></summary><div class="in"><form id="join"><fieldset><legend>Which ones do you want to try?</legend>
+<label><input type="checkbox" name="app" value="Five Dollar Pint" checked> <span><b>Five Dollar Pint</b> Cheap drinks in New York, on a map. 21 and older.</span></label>
+<label><input type="checkbox" name="app" value="Orbit" checked> <span><b>Orbit</b> Train hard or rest today, plus a race plan. iPhone and iPad.</span></label></fieldset>
+<label for="email">Your email</label><div class="send"><input type="email" id="email" required maxlength="200" autocomplete="email" placeholder="you@example.com"><button class="btn">Sign me up</button></div>
+<p id="joined" role="status">I'll only use it to email you about testing.</p></form></div></details>
+<details id="about"><summary><span>Who's Gavin?<small>A CPA, not a coder</small></span></summary><div class="in"><p>I'm from New Orleans and I live in New York City. I'm a licensed CPA with no coding background, and I got really into what AI can do for a regular person.</p><p>Everything on the shelf started with something I wanted for myself. Every guide is written for someone who has never coded, so if I can build it, you can too.</p></div></details>
+</div>
 </main>
 
 <main id="project" hidden></main>
 
-<main id="about" hidden>
-<section class="hero me"><svg class="lanes" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" opacity=".5"><path d="M-40 730H560C860 730 1010 560 1010 380S860 30 560 30H-40"/><path d="M-40 840H560C930 840 1120 610 1120 380S930-80 560-80H-40"/><path d="M-40 620H560C790 620 900 510 900 380S790 140 560 140H-40"/></g></svg>
-<div class="say"><h1>I'm a CPA, not a coder.</h1>
-<p>I'm Gavin. I'm from New Orleans and I live in New York City. I'm a licensed CPA with no coding background, and I got really into what AI can do for a regular person.</p>
-<p>So every guide here is written for someone who has never coded. If I can build it, you can too.</p></div></section>
-<section class="steps"><h2>Everything here came from my real life</h2>
-<div class="why"><a class="training" href="#training"><div class="txt"><p>I do ultramarathons and Ironman 70.3s, and my training data was all over the place.</p><strong>So I built a training&nbsp;dashboard</strong></div><img src="img/today.jpg" width="560" height="1209" alt="My Today screen: readiness 84 out of 100, push"></a>
-<a class="closet" href="#closet"><div class="txt"><p>I didn't want to think about what to wear every morning.</p><strong>So I built a closet that&nbsp;picks&nbsp;for&nbsp;me</strong></div><div class="fit"><img src="img/jacket.webp" alt="Tan leather jacket"><img src="img/cream.webp" alt="Cream sweatshirt"><img src="img/jeans.webp" alt="Light wash jeans"><img src="img/sneakers.webp" alt="White sneakers"></div></a>
-<a class="gym" href="https://apps.apple.com/app/id6759585621"><img src="img/overload.png" width="256" height="256" alt="Progressive Overload app icon"><div class="txt"><p>I lift, and I got tired of doing the math to know if I was getting stronger.</p><strong>So I built Progressive&nbsp;Overload</strong></div></a>
-<a class="pint" href="#pint"><img src="img/pint-icon.svg" width="256" height="256" alt="Five Dollar Pint app icon"><div class="txt"><p>I go out in New York, and it is expensive.</p><strong>So I built Five&nbsp;Dollar&nbsp;Pint</strong></div></a></div></section>
-</main>
-
-<section class="testers" id="testers"><div><h2>Be one of my first testers</h2><p>Use my apps before they're out, tell me what's broken, and help decide what gets fixed next.</p></div>
-<form id="join"><fieldset><legend>Which ones do you want to try?</legend>
-<label><input type="checkbox" name="app" value="Five Dollar Pint" checked> <span><b>Five Dollar Pint</b> Cheap drinks in New York, on a map. 21 and older.</span></label>
-<label><input type="checkbox" name="app" value="Orbit" checked> <span><b>Orbit</b> Train hard or rest today, plus a race plan. iPhone and iPad.</span></label></fieldset>
-<label for="email">Your email</label><div class="row"><input type="email" id="email" required maxlength="200" autocomplete="email" placeholder="you@example.com"><button>Sign me up</button></div>
-<p id="joined" role="status">I'll only use it to email you about testing.</p></form></section>
-
-<footer><a href="#home" class="logo">Gavin O'Brien</a><a href="#about">About</a><a href="https://progressiveoverloadapp.com/">Progressive Overload</a><a href="https://www.instagram.com/gavinpobrien_/">Instagram</a><a href="https://www.tiktok.com/@gavinpobrien">TikTok</a><a href="https://www.youtube.com/@gavinpobrien">YouTube</a></footer>
-<script src="projects.js"></script><script src="site.js"></script></body></html>
+<footer><a href="https://www.instagram.com/gavinpobrien_/">Instagram</a><a href="https://www.tiktok.com/@gavinpobrien">TikTok</a><a href="https://www.youtube.com/@gavinpobrien">YouTube</a></footer>
+<script src="projects.js"></script><script src="toy-data.js"></script><script src="toys.js"></script><script src="site.js"></script></body></html>
