@@ -1,7 +1,8 @@
 // To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
 // Without one, the page has no video row.
+// shot is optional: a row with one phone screenshot (label, hint, file, description).
 // facts is optional: only use it for numbers that were measured.
-// photo is the picture behind the object. top is optional: a different picture for the project's own page. made is the "Built with" list. icon is the app's own icon. All in img/.
+// photo is the one picture that stands for the project. top is optional: a different picture for the project's own page. made is the "Built with" list. icon is the app's own icon. All in img/.
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
@@ -10,7 +11,7 @@ const PROJECTS = {
     name: 'Progressive Overload',
     toy: 'gym',
     icon: 'overload.webp',
-    photo: 'weights.webp',
+    photo: 'plates.webp',
     made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
     intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
     store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
@@ -29,7 +30,7 @@ const PROJECTS = {
     title: 'What should I wear?',
     name: 'My closet',
     toy: 'closet',
-    photo: 'rack.webp',
+    photo: 'shirts.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
@@ -50,11 +51,12 @@ const PROJECTS = {
     title: 'Train hard or take it easy?',
     name: 'My training dashboard',
     toy: 'training',
-    photo: 'crosswalk.webp',
-    top: 'triathlon.webp',
+    photo: 'crosswalk-run.webp',
+    top: 'triathlon-rain.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
     intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
+    shot: ['See my page', 'One day in December, on my phone', 'today.jpg', 'My training page on a phone. The readiness score is 84 out of 100 and it says Push.'],
     reel: 'DhMP3jzNiBg',
     need: 'You need a Garmin watch, a computer, a free GitHub account and a paid monthly Claude plan that includes Claude Code. No coding.',
     steps: [
@@ -65,14 +67,14 @@ const PROJECTS = {
       ['Make it yours', 'When it is done you get a private link. After that, just ask for changes.', 'I signed up for a new race: [NAME] on [DATE], [DISTANCE]. Update my plan, and tell me which weeks changed.'],
     ],
     wrong: ['On my phone, the menu covered the top of every screen.', 'The daily refresh stopped one morning because it had lost access to my lifting app.', 'My own Garmin key only works for me. Letting other people sign in needs a separate approval.'],
-    credit: 'The numbers in the picture are my own, from December 2026. The page you can try uses sample data. Not affiliated with Garmin.',
+    credit: 'The numbers on my phone screen are my own, from December 2026. The page you can try uses sample data. Not affiliated with Garmin.',
   },
   pint: {
     title: 'Where can I get a\u00a0$5\u00a0beer?',
     name: 'Five Dollar Pint (NYC\u00a0only)',
     toy: 'pint',
     icon: 'pint.webp',
-    photo: 'bridge.webp',
+    photo: 'pint-bar.webp',
     made: [['Claude Code', 'claude.svg'], ['Expo', 'expo.svg'], ['GitHub', 'github.svg']],
     intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
     soon: 'It is with Apple for review, so it is not in the App Store yet.',
