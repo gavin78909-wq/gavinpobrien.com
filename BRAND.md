@@ -7,9 +7,11 @@ Read this before changing the design.
 - **Less on screen:** the home page should stay close to one phone screen. New details go behind a row, closed by default, with a label that says what is inside.
 - **Fonts:** Barlow Condensed 700 for headlines and big numbers. Barlow 400 to 600 for everything else.
 - **Colors:** set at the top of `style.css`. Page `#f6f3ed`, second background `#ece7dd`, text and buttons `#111`, lines `#cfc8ba`. White is only for prompts and form fields.
+- **Photos:** each object stands in front of one photo that fits it. Stock photos are free to use (CC0): clothes rack by Christian Fregnan, Brooklyn Bridge by Pedro Lastra and New York by Luca Bravo (Wikimedia Commons), trail 5949429, weights 5944299, New Orleans 5962227 and pint glass 5921490 (rawpixel). Never let a stock photo look like it is Gavin. Swap in Gavin's own photos when there are some.
+- **Logos:** in `img/logos/`. Use the official App Store badge as it is, at least 40 pixels tall, only for apps that are in the App Store, with Apple's trademark line. Don't redraw or recolor other companies' logos.
 - **Color comes from the pictures,** not from the page. No colored sections.
 - **Toys must be true:** they use my own data or the same rules as the app. If the app's rule changes, change `toys.js` too.
-- **Motion:** one move only, the object going from the shelf to its page.
+- **Motion:** one move only, the picture going from the shelf to its page.
 - **Voice:** first person, short sentences, plain words, no em dashes. Only real numbers and real results.
 - **Pictures:** real clothes, real screens. Never show run maps, bedtimes, sizes or anything about money.
 - **Keyboard outline:** black on light backgrounds, off-white on the black footer.

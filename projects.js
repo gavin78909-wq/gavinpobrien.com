@@ -1,6 +1,7 @@
 // To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
 // Without one, the page says the video is coming soon.
 // facts is optional: only use it for numbers that were measured.
+// photo is the picture behind the object at the top. made is the "Built with" list. icon is the app's own icon. All in img/.
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
@@ -8,6 +9,8 @@ const PROJECTS = {
     title: 'What should I wear?',
     name: 'My closet',
     toy: 'closet',
+    photo: 'rack.webp',
+    made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
     facts: [['29 min', 'from first message to all 43 on a working site'], ['+311', 'new strong outfits from one white oxford shirt, by its own rules']],
@@ -26,6 +29,8 @@ const PROJECTS = {
     title: 'Train hard or take it easy?',
     name: 'My training dashboard',
     toy: 'training',
+    photo: 'trail.webp',
+    made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
     intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
     reel: 'DhMP3jzNiBg',
@@ -44,6 +49,9 @@ const PROJECTS = {
     title: 'Where can I get a $5 beer?',
     name: 'Five Dollar Pint (NYC\u00a0only)',
     toy: 'pint',
+    icon: 'pint.webp',
+    photo: 'bridge.webp',
+    made: [['Claude Code', 'claude.svg'], ['Expo', 'expo.svg'], ['GitHub', 'github.svg']],
     intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
     soon: 'It is with Apple for review, so it is not in the App Store yet.',
     facts: [['679', 'places in the data'], ['555', 'with a beer at $5 or less or a cocktail at $10 or less'], ['11 days', 'from the first line of code to first sending it to Apple']],
@@ -61,8 +69,13 @@ const PROJECTS = {
     title: 'Am I getting stronger?',
     name: 'Progressive Overload',
     toy: 'gym',
+    icon: 'overload.webp',
+    photo: 'weights.webp',
+    made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
     intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
-    link: ['Get it on the App Store', 'https://apps.apple.com/app/id6759585621'],
+    store: 'https://apps.apple.com/app/id6759585621',
+    screens: [['app-log.webp', 'Logging sets of squats in the app'], ['app-climb.webp', 'A chart of an estimated bench press max going up'], ['app-stack.webp', 'A strength score with bench press and squat levels']],
+    credit: 'App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.',
     more: [['Use it on the web', 'https://progressiveoverloadapp.com/'], ['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
   },
 };
