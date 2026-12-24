@@ -14,6 +14,7 @@ Read this before changing the design.
 - **Grid:** project pages use two equal columns with 64 pixels between them, for the photo row and for everything below it.
 - **Toys must be true:** they use my own data or the same rules as the app. If the app's rule changes, change `toys.js` too.
 - **Motion:** one move only, the picture going from the shelf to its page.
+- **Guides are starter prompts:** Claude wrote them from how each project was made. Never call them Gavin's own prompts unless they are the exact ones.
 - **Voice:** first person, short sentences, plain words, no em dashes. Only real numbers and real results.
 - **Pictures:** real clothes, real screens. Never show run maps, bedtimes, sizes or anything about money.
 - **Keyboard outline:** black on light backgrounds, off-white on the black footer.
