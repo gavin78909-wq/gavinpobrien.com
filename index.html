@@ -11,13 +11,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
-<header><a href="#home" class="logo">Gavin O'Brien</a><nav><a href="#closet">Closet</a><a href="#training">Training</a><a href="#pint">Pint</a></nav></header>
+<header><a href="#home" class="logo">Gavin O'Brien</a><nav><a href="#closet">Closet</a><a href="#training">Training</a><a href="#pint">Pint</a><a href="#about">About</a></nav></header>
 
 <main id="home">
 <section class="hero">
 <svg class="lanes" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" opacity=".5"><path d="M-40 730H560C860 730 1010 560 1010 380S860 30 560 30H-40"/><path d="M-40 840H560C930 840 1120 610 1120 380S930-80 560-80H-40"/><path d="M-40 620H560C790 620 900 510 900 380S790 140 560 140H-40"/><path d="M-40 950H560C1000 950 1230 660 1230 380S1000-190 560-190H-40"/></g></svg>
 <div class="say"><h1>I build things with AI. Then I show you how.</h1>
-<p>I'm Gavin. Accountant by day, lifter and runner the rest of the time, and not a real coder. Everything here started as me asking Claude for something I wanted.</p>
+<p>I'm Gavin, a CPA in New York with no coding background. Everything here started as me asking Claude for something I wanted.</p>
 <p class="tap">Tap anything on the track to see how it was made.</p></div>
 <div class="lay">
 <a href="#closet" class="fit" aria-label="The closet project"><img class="zip" src="img/zip.webp" alt="Navy quarter-zip"><img class="chinos" src="img/chinos.webp" alt="Khaki chinos"><img class="boots" src="img/boots.webp" alt="Brown suede boots"><b>My closet</b></a>
@@ -34,10 +34,24 @@
 <section class="band pint"><div><h2>Every $5 beer I could find in New York</h2><p>An iPhone map of beer for $5 or less and cocktails for $10 or less. Every deal shows where it came from.</p><a class="btn" href="#pint">See how it was built</a></div>
 <ul class="board" id="board"></ul></section>
 
+<section class="reels"><h2>From my Instagram</h2><div id="reels"></div><p><a href="https://www.instagram.com/gavinpobrien_/">Follow @gavinpobrien_</a> to see the next build.</p></section>
+
 <section class="band overload"><img src="img/overload.png" alt="" width="128" height="128"><div><h2>Progressive Overload, my gym app</h2><p>Log what you lift and it tells you what to hit next session. Free, with no paywall and no subscription.</p><a class="btn" href="https://apps.apple.com/app/id6759585621">Get it on the App Store</a></div></section>
 </main>
 
 <main id="project" hidden></main>
 
-<footer><a href="#home" class="logo">Gavin O'Brien</a><a href="https://www.youtube.com/@gavinpobrien">YouTube</a></footer>
+<main id="about" hidden>
+<section class="hero me"><svg class="lanes" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" opacity=".5"><path d="M-40 730H560C860 730 1010 560 1010 380S860 30 560 30H-40"/><path d="M-40 840H560C930 840 1120 610 1120 380S930-80 560-80H-40"/><path d="M-40 620H560C790 620 900 510 900 380S790 140 560 140H-40"/></g></svg>
+<div class="say"><h1>I'm a CPA, not a coder.</h1>
+<p>I'm Gavin. I'm from New Orleans and I live in New York City. I'm a licensed CPA with no coding background, and I got really into what AI can do for a regular person.</p>
+<p>So every guide here is written for someone who has never coded. If I can build it, you can too.</p></div></section>
+<section class="steps"><h2>Everything here came from my real life</h2>
+<div class="why"><a class="training" href="#training"><p>I do ultramarathons and Ironman 70.3s, and my training data was all over the place.</p><strong>So I built a training dashboard</strong></a>
+<a class="gym" href="https://apps.apple.com/app/id6759585621"><p>I lift, and I got tired of doing the math to know if I was getting stronger.</p><strong>So I built Progressive Overload</strong></a>
+<a class="pint" href="#pint"><p>I go out in New York, and it is expensive.</p><strong>So I built Five Dollar Pint</strong></a>
+<a class="closet" href="#closet"><p>I didn't want to think about what to wear every morning.</p><strong>So I built a closet that picks for me</strong></a></div></section>
+</main>
+
+<footer><a href="#home" class="logo">Gavin O'Brien</a><a href="#about">About</a><a href="https://www.instagram.com/gavinpobrien_/">Instagram</a><a href="https://www.youtube.com/@gavinpobrien">YouTube</a></footer>
 <script src="projects.js"></script><script src="site.js"></script></body></html>

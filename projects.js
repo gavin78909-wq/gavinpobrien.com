@@ -1,3 +1,4 @@
+// To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
   closet: {
@@ -57,3 +58,6 @@ const PROJECTS = {
 // Real entries from the app's data, with the date each was last checked.
 const DEALS = [['$2', 'Heavy Woods, Bushwick', 'High Life cans, every day 3 to 8 PM'], ['$3', 'Break Bar and Billiards, Astoria', 'Bottled beer, every day 4 to 8 PM'], ['$3', 'Inwood Bar & Grill, Inwood', 'Drafts, Tuesday to Friday 3 to 7 PM'], ['$3', 'High Dive, Park Slope', 'PBR, weekdays 3 to 8 PM']];
 const DEALS_CHECKED = 'Last checked December 20, 2026. Prices change, so ask before you order.';
+
+// Reels on the home page: the code from the Instagram link, and a short title.
+const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My 2027 prompt'], ['DhJTEu8MypS', 'Know if you got stronger']];
