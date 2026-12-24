@@ -5,6 +5,26 @@
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
+  gym: {
+    title: 'Am I\u00a0getting stronger?',
+    name: 'Progressive Overload',
+    toy: 'gym',
+    icon: 'overload.webp',
+    photo: 'weights.webp',
+    made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
+    intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
+    store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
+    screens: [['app-log.webp', 'Logging sets of squats in the app'], ['app-climb.webp', 'A chart of an estimated bench press max going up'], ['app-stack.webp', 'A strength score with bench press and squat levels']],
+    need: 'This is a starter guide for a simple log of your own. It is not how the full app was made, and these are not the prompts I used for it. You need a computer and a paid monthly Claude plan that includes Claude Code. No coding.',
+    steps: [
+      ['Make a simple log', 'Install the <a href="https://claude.com/download">Claude app</a> on your computer, sign in and click Code at the top. Choose a new empty folder and paste this.', 'Build me a simple workout log that runs in my web browser on this computer. I have never coded, so explain things simply.\n\nI want to pick an exercise, type the weight and reps for each set, and see what I did last time for that exercise. Save everything on this computer so it is still there tomorrow. Add a button that downloads all of my workouts as a file.'],
+      ['Teach it what comes next', 'It compares sets with an estimated one rep max, which is the most you could lift once.', 'After I log a set, tell me what to do next time.\n\nEstimate my one rep max as weight x (1 + reps / 30). Keep me between [8] and [12] reps and move the weight in steps of [5] pounds. Suggest the smallest step that still beats my last set.\n\nFor example, after 135 pounds for 9 reps, it should say 140 pounds for 8. Test that before you show me.'],
+      ['See if you are stronger', 'One good day can fool you. A chart over a few months does not.', 'Add a chart for each exercise that shows my best estimated one rep max from each workout over time. Say in one line how much it has changed in the last three months. If there are not enough workouts yet, say so instead of guessing.'],
+      ['Get it on your phone', 'You will probably need a free account somewhere, such as GitHub.', 'I want to use this at the gym on my phone, for free. Tell me my options in simple words, and what other people could see with each one. Wait for me to choose before you put anything online. Then help me open it on my phone and add it to my Home Screen.'],
+    ],
+    credit: 'App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.',
+    more: [['Use it on the web', 'https://progressiveoverloadapp.com/'], ['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
+  },
   closet: {
     title: 'What should I wear?',
     name: 'My closet',
@@ -67,28 +87,8 @@ const PROJECTS = {
     wrong: ['It started as a map of happy hours, free museums and cheap eats. It got better when it only did cheap drinks.', 'Apple asked for more information and a recording from a real iPhone.', 'The first full check flagged 44 places. I kept 37 as they were, fixed two and removed two. Three could not be confirmed.'],
     credit: 'For adults 21 and older. Please drink responsibly.',
   },
-  gym: {
-    title: 'Am I\u00a0getting stronger?',
-    name: 'Progressive Overload',
-    toy: 'gym',
-    icon: 'overload.webp',
-    photo: 'weights.webp',
-    made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
-    intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
-    store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
-    screens: [['app-log.webp', 'Logging sets of squats in the app'], ['app-climb.webp', 'A chart of an estimated bench press max going up'], ['app-stack.webp', 'A strength score with bench press and squat levels']],
-    need: 'This is a starter guide for a simple log of your own. It is not how the full app was made, and these are not the prompts I used for it. You need a computer and a paid monthly Claude plan that includes Claude Code. No coding.',
-    steps: [
-      ['Make a simple log', 'Install the <a href="https://claude.com/download">Claude app</a> on your computer, sign in and click Code at the top. Choose a new empty folder and paste this.', 'Build me a simple workout log that runs in my web browser on this computer. I have never coded, so explain things simply.\n\nI want to pick an exercise, type the weight and reps for each set, and see what I did last time for that exercise. Save everything on this computer so it is still there tomorrow. Add a button that downloads all of my workouts as a file.'],
-      ['Teach it what comes next', 'It compares sets with an estimated one rep max, which is the most you could lift once.', 'After I log a set, tell me what to do next time.\n\nEstimate my one rep max as weight x (1 + reps / 30). Keep me between [8] and [12] reps and move the weight in steps of [5] pounds. Suggest the smallest step that still beats my last set.\n\nFor example, after 135 pounds for 9 reps, it should say 140 pounds for 8. Test that before you show me.'],
-      ['See if you are stronger', 'One good day can fool you. A chart over a few months does not.', 'Add a chart for each exercise that shows my best estimated one rep max from each workout over time. Say in one line how much it has changed in the last three months. If there are not enough workouts yet, say so instead of guessing.'],
-      ['Get it on your phone', 'You will probably need a free account somewhere, such as GitHub.', 'I want to use this at the gym on my phone, for free. Tell me my options in simple words, and what other people could see with each one. Wait for me to choose before you put anything online. Then help me open it on my phone and add it to my Home Screen.'],
-    ],
-    credit: 'App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.',
-    more: [['Use it on the web', 'https://progressiveoverloadapp.com/'], ['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
-  },
 };
 // The prompt guides on the home page: which project, and what you end up with.
-const GUIDES = [['closet', 'A closet that picks your outfit'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of your favorite spots'], ['gym', 'A workout log that picks your next set']];
+const GUIDES = [['gym', 'A workout log that picks your next set'], ['closet', 'A closet that picks your outfit'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of your favorite spots']];
 // Reels on the home page: the code from the Instagram link, and a short title.
 const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];
