@@ -7,7 +7,7 @@ $('reels').innerHTML = REELS.map(r => reel(...r)).join('');
 
 const page = p => `
 <section class="top ${p.band}"><div><h1>${p.title}</h1><p>${p.intro}</p><div class="btns">
-${p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<strong>${p.soon}</strong>`}<button type="button" id="jump">Get the prompts</button></div>
+${p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<strong>${p.soon}</strong><a class="btn" href="#testers" data-jump="testers">Test it early</a>`}<button type="button" id="jump">Get the prompts</button></div>
 </div>
 <div class="art">${p.reel ? reel(p.reel, p.title) : p.art}</div></section>
 <dl class="facts">${p.facts.map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>
@@ -26,11 +26,27 @@ const show = () => {
 addEventListener('hashchange', show); show();
 
 $('project').addEventListener('click', async e => {
+  if (e.target.dataset.jump) { e.preventDefault(); $(e.target.dataset.jump).scrollIntoView(); }
   if (e.target.id === 'jump') $('steps').scrollIntoView();
   if (!e.target.classList.contains('copy')) return;
   const pre = e.target.previousElementSibling;
   try { await navigator.clipboard.writeText(pre.textContent); e.target.textContent = 'Copied'; }
   catch { getSelection().selectAllChildren(pre); e.target.textContent = 'Selected, now copy it'; }
   setTimeout(() => e.target.textContent = 'Copy prompt', 2000);
+});
+
+// Tester signups go to a Google Form in Gavin's account. Google doesn't let the page read its reply,
+// so "You're in" means the email was sent without a connection error.
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScXUW2p8305o69WRz33yfWjptN3zPXA30_olbizbyRvtEopLQ/formResponse';
+$('join').addEventListener('submit', async e => {
+  e.preventDefault();
+  const apps = [...e.target.querySelectorAll('[name=app]:checked')].map(c => c.value), say = $('joined'), button = e.target.querySelector('button');
+  if (!apps.length) { say.textContent = 'Pick at least one app first.'; return; }
+  button.disabled = true; say.textContent = 'Sending...';
+  try {
+    await fetch(FORM, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({'entry.1273487628': $('email').value.trim(), 'entry.117408343': apps.join(', ')})});
+    say.textContent = "You're in. I'll email you when there's a version to try."; $('email').value = '';
+  } catch { say.textContent = "That didn't send. Check your connection and try again."; }
+  button.disabled = false;
 });
 }
