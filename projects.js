@@ -29,7 +29,7 @@ const PROJECTS = {
     title: 'Train hard or take it easy?',
     name: 'My training dashboard',
     toy: 'training',
-    photo: 'trail.webp',
+    photo: 'run.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
     intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],

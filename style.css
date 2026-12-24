@@ -31,7 +31,7 @@ main{flex:1 0 auto;width:100%}
 .thing{background:var(--alt) center/cover no-repeat;border-radius:16px 16px 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;height:var(--h);position:relative}
 .shelf{--h:clamp(300px,31vw,390px)}.thing{border-bottom:7px solid var(--ink)}
 .thing>*{transition:transform .25s cubic-bezier(.2,.8,.3,1);transform-origin:50% 100%}
-.thing.closet img{width:auto;height:52%}.thing.training img{width:auto;height:84%;border:calc(var(--h)*.016) solid #14151c;border-bottom-width:calc(var(--h)*.016);border-radius:calc(var(--h)*.075)}
+.thing.closet img{width:auto;height:52%}.thing.training img{width:auto;height:56%;margin:0 6% 6% auto;border:calc(var(--h)*.016) solid #14151c;border-bottom-width:calc(var(--h)*.016);border-radius:calc(var(--h)*.075)}
 .thing.pint img{width:auto;height:66%}.thing.gym{background-position:8% 50%}
 .tag{padding:16px 20px 0 0}.tag strong{display:block;font:700 27px/1.05 var(--big);text-wrap:balance;margin-bottom:5px}
 @media(hover:hover){.shelf a:hover .thing>*{transform:translateY(-10px)}.shelf a:hover strong,summary:hover span,.row:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}}
@@ -39,6 +39,8 @@ main{flex:1 0 auto;width:100%}
 .fly{view-transition-name:thing}::view-transition-group(thing){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 
 .tag small{display:flex;align-items:center;gap:8px;line-height:1.2;min-height:26px}.tag small img{border-radius:6px}
+
+.hi{display:flex;align-items:center;gap:16px}.hi img{border-radius:50%}
 
 /* Social buttons */
 .social{display:flex;gap:10px}.hello .social{grid-column:1/-1;margin-top:14px}
@@ -63,8 +65,10 @@ input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-colo
 /* Project pages: the object stands in front of a photo */
 .lead{--h:400px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 48px;align-items:end;margin:0 var(--side);border-bottom:7px solid var(--ink)}
 .lead>.thing{order:2;border:0}.lead>div:last-child{padding:22px 0 34px}.lead h1{font-size:clamp(42px,5.6vw,76px);line-height:.95;margin-bottom:16px}.lead p{font-size:19px}
+.thing.training{background-position:50% 44%}.lead .training img{height:84%;margin:0 3% 0 auto}
 .store{display:inline-block;margin:6px 0}.made{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;font-weight:500}.made span{display:flex;align-items:center;gap:8px}.made span:first-child{color:var(--soft);font-weight:400}
 .screens{display:flex;gap:16px;padding:0 var(--side) 72px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--side)}.screens img{width:min(72vw,310px);border-radius:18px;scroll-snap-align:start}
+.in.me{max-width:none;display:grid;grid-template-columns:minmax(0,340px) minmax(0,600px);gap:24px 40px}.me>img{width:100%;border-radius:12px}
 .places{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}figure{margin:0}.places img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .work{padding:40px var(--side) 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
 .btns{margin-bottom:28px}.btns .btn{width:100%}.credit{margin-top:20px;font-size:15px;color:var(--soft)}
@@ -89,6 +93,7 @@ footer{background:var(--ink);color:var(--bg);padding:14px var(--side);display:fl
 .hello{grid-template-columns:minmax(0,1fr)}.hello p{font-size:18px}
 .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;--h:clamp(140px,45vw,340px)}#things{margin-top:20px}.tag{padding:12px 14px 0 0}.tag strong{font-size:23px}
 .lead{--h:clamp(210px,62vw,380px);grid-template-columns:minmax(0,1fr);margin:0;border:0}.lead>.thing{order:0;border-radius:0;border-bottom:7px solid var(--ink)}.lead>div:last-child{padding:22px var(--side) 0}.lead h1{font-size:clamp(40px,11.5vw,60px);margin-bottom:12px}.lead p{font-size:18px}
+.in.me{grid-template-columns:minmax(0,1fr)}
 .social{gap:8px}.hello .social{margin:4px 0 0}.hello .social a{flex:1;padding:0 4px;gap:7px;font-size:16px}.social img{width:21px}.screens{padding-bottom:56px}
 .work{grid-template-columns:minmax(0,1fr);padding-top:24px;padding-bottom:56px;gap:24px}.toy{padding:20px}
 .others .shelf{--h:clamp(110px,33vw,220px)}.others .tag strong{font-size:19px}.others .tag small{display:none}
