@@ -10,6 +10,7 @@ Read this before changing the design.
 - **Photos:** Pictures shown side by side are either all stock or all Gavin's. Each object stands in front of one photo that fits it. Stock photos are free to use (CC0): clothes rack by Christian Fregnan, Brooklyn Bridge by Pedro Lastra, Lower Manhattan by srikanta H. U, and St. Louis Cathedral by Nowhereman86 (CC BY 3.0, so its credit line must stay on the page), all from Wikimedia Commons, weights 5944299 and pint glass 5921490 (rawpixel). Gavin's own photos: `crosswalk.webp`, `triathlon.webp`, `gavin.webp` and `profile-lake.webp`. Never let a stock photo look like it is Gavin, and crop out other people's faces and race numbers. Swap in Gavin's own photos when there are some.
 - **Logos:** in `img/logos/`. Use the official App Store badge as it is, at least 40 pixels tall, only for apps that are in the App Store, with Apple's trademark line. Don't redraw or recolor other companies' logos.
 - **Color comes from the pictures,** not from the page. No colored sections.
+- **Home page top:** photo, name and the three social logos in the header, then the headline on one line (two on phones), one sentence, and the shelf. The gym app comes first.
 - **Buttons:** one black button per view, for the page's main action, under the intro. Buttons inside a toy are outlined.
 - **Grid:** project pages use two equal columns with 64 pixels between them, for the photo row and for everything below it.
 - **Toys must be true:** they use my own data or the same rules as the app. If the app's rule changes, change `toys.js` too.

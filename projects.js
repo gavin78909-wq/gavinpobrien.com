@@ -13,7 +13,7 @@ const PROJECTS = {
     photo: 'weights.webp',
     made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
     intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
-    store: 'https://apps.apple.com/app/id6759585621',
+    store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
     screens: [['app-log.webp', 'Logging sets of squats in the app'], ['app-climb.webp', 'A chart of an estimated bench press max going up'], ['app-stack.webp', 'A strength score with bench press and squat levels']],
     need: 'You can just download mine. If you would rather make your own, you need a computer and a paid monthly Claude plan that includes Claude Code. No coding.',
     steps: [
@@ -88,5 +88,7 @@ const PROJECTS = {
     credit: 'For adults 21 and older. Please drink responsibly.',
   },
 };
+// The prompt guides on the home page: which project, and what you end up with.
+const GUIDES = [['gym', 'A workout log that picks your next set'], ['closet', 'A closet that picks your outfit'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of your favorite spots']];
 // Reels on the home page: the code from the Instagram link, and a short title.
 const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];
