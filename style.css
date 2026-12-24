@@ -62,3 +62,6 @@ footer{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:28px
 fieldset{border:0;padding:0;margin:0 0 20px}legend,form>label{font-weight:600;padding:0}fieldset label{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff66;cursor:pointer}fieldset b{display:block;font-size:19px}input[type=checkbox]{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:#1b1d2a}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.row input{flex:1 1 220px;min-height:48px;padding:10px 14px;border:0;border-radius:8px;font:17px Barlow,sans-serif;background:#fff;color:#1b1d2a}button:disabled{opacity:.6}
 @media(max-width:820px){.testers{grid-template-columns:minmax(0,1fr)}}
+
+.watch{padding:clamp(36px,5vw,64px) 5vw 0;max-width:1240px;margin:auto}.watch figure{max-width:400px;margin-top:20px}
+.phones .crop{width:min(58%,330px);border-radius:16px;align-self:center;margin-top:0!important}

@@ -1,4 +1,5 @@
 // To add a reel to a project page, give that project a line like  reel: 'DhTV2zjvFF8',  (the code in the Instagram link).
+// Without one, the page says the video is coming soon.
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
   closet: {
@@ -24,7 +25,8 @@ const PROJECTS = {
     band: 'training',
     intro: 'My sleep, heart rate, runs and lifts were spread over different apps. Now one page puts them together, tells me how hard to go, and keeps my race plan up to date.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
-    art: '<img class="phone" src="img/today.jpg" alt="Today screen of the training dashboard, sample data">',
+    art: '<img class="phone" src="img/today.jpg" alt="My Today screen: readiness 84 out of 100, push">',
+    reel: 'DhMP3jzNiBg',
     facts: [['1 page', 'for sleep, heart rate, runs, lifts and the race'], ['Daily', 'is how often it is built to update'], ['30 min', 'is the setup time to plan for, using my template']],
     need: 'You need a Garmin watch, a computer, a free GitHub account and a paid Claude plan that includes Claude Code. No coding.',
     steps: [
@@ -35,7 +37,7 @@ const PROJECTS = {
       ['Make it yours', 'When it is done you get a private link. After that, just ask for changes.', 'I signed up for a new race: [NAME] on [DATE], [DISTANCE]. Update my plan, and tell me which weeks changed.'],
     ],
     wrong: ['On my phone, the menu covered the top of every screen.', 'The daily refresh stopped one morning because it had lost access to my lifting app.', 'My own Garmin key only works for me. Letting other people sign in needs a separate approval.'],
-    credit: 'The pictures show sample data. Not affiliated with Garmin.',
+    credit: 'The numbers in the picture are my own, from December 2026. The page you can try uses sample data. Not affiliated with Garmin.',
   },
   pint: {
     title: 'Every $5 beer I could find in New York',
@@ -60,4 +62,4 @@ const DEALS = [['$2', 'Heavy Woods, Bushwick', 'High Life cans, every day 3 to 8
 const DEALS_CHECKED = 'Last checked December 20, 2026. Prices change, so ask before you order.';
 
 // Reels on the home page: the code from the Instagram link, and a short title.
-const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My 2027 prompt'], ['DhJTEu8MypS', 'Know if you got stronger']];
+const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];
