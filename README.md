@@ -8,4 +8,6 @@ My personal site: things I built with AI and how to build your own. Plain HTML, 
 - `fonts/`: Barlow, free to use (license inside).
 - `closet/`, `training/`, `pint/`, `gym/`: short links for reels, such as gavinpobrien.com/closet.
 
+When you change a `.js` or `.css` file, raise the `?v=` number in `index.html`, so phones do not mix old and new files.
+
 Hosted free on GitHub Pages. A change to `main` goes live in a minute or two.
