@@ -55,6 +55,9 @@ $('things').innerHTML = shelf(names);
 $('reels').innerHTML = REELS.map(([code, name]) => row(name, '', reel(code, name))).join('');
 addEventListener('hashchange', show); draw(); ready = true;
 
+addEventListener('keydown', () => document.documentElement.dataset.keys = '', true);
+addEventListener('pointerdown', () => delete document.documentElement.dataset.keys, true);
+
 // Instagram only loads once someone opens the row.
 document.addEventListener('toggle', e => {
   if (e.target.open) e.target.querySelectorAll(':scope > .in > iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
