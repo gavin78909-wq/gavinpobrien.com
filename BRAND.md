@@ -3,7 +3,7 @@
 Read this before changing the design.
 
 - **For:** people who want to build with AI and have never coded, plus athletic people who like AI.
-- **Idea:** a shelf of four app logos. Each one has the question it answers. Tap it and it opens with something to play with. Everything else waits behind a row with a plus.
+- **Idea:** a shelf of four app logos. Each one has its name in bold and the question it answers under it in regular weight. Tap it and it opens with something to play with. Everything else waits behind a row with a plus.
 - **Less on screen:** the home page should stay close to one phone screen. New details go behind a row, closed by default, with a label that says what is inside.
 - **Fonts:** Barlow Condensed 700 for headlines and big numbers. Barlow 400 to 600 for everything else.
 - **Colors:** set at the top of `style.css`. Page `#f6f3ed`, second background `#ece7dd`, text and buttons `#111`, lines `#cfc8ba`. White is only for prompts and form fields.
