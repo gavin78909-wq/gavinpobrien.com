@@ -2,7 +2,7 @@
 // Without one, the page has no video row.
 // shot is optional: a row with one phone screenshot (label, hint, file, description).
 // facts is optional: only use it for numbers that were measured.
-// photo is the one picture that stands for the project. top is optional: a different picture for the project's own page. made is the "Built with" list. icon is the app's own icon. All in img/.
+// The logo on each tile is img/icons/<project>.svg. made is the "Built with" list (files in img/logos/).
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
@@ -10,8 +10,6 @@ const PROJECTS = {
     title: 'Am I\u00a0getting stronger?',
     name: 'Progressive Overload',
     toy: 'gym',
-    icon: 'overload.webp',
-    photo: 'plates.webp',
     made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
     intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
     store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
@@ -30,7 +28,6 @@ const PROJECTS = {
     title: 'What should I wear?',
     name: 'My closet',
     toy: 'closet',
-    photo: 'shirts.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
@@ -51,8 +48,6 @@ const PROJECTS = {
     title: 'Train hard or take it easy?',
     name: 'My training dashboard',
     toy: 'training',
-    photo: 'crosswalk-run.webp',
-    top: 'triathlon-rain.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
     intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
     link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
@@ -73,8 +68,6 @@ const PROJECTS = {
     title: 'Where can I get a\u00a0$5\u00a0beer?',
     name: 'Five Dollar Pint (NYC\u00a0only)',
     toy: 'pint',
-    icon: 'pint.webp',
-    photo: 'pint-bar.webp',
     made: [['Claude Code', 'claude.svg'], ['Expo', 'expo.svg'], ['GitHub', 'github.svg']],
     intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
     soon: 'It is with Apple for review, so it is not in the App Store yet.',

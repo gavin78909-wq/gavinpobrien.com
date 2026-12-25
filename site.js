@@ -3,9 +3,9 @@ const $ = id => document.getElementById(id), names = Object.keys(PROJECTS);
 const title = document.title, still = matchMedia('(prefers-reduced-motion:reduce)');
 
 const logo = (file, size = 22) => `<img src="img/logos/${file}" alt="" width="${size}" height="${size}">`;
-// One plain photo per project. Nothing is pasted on top of it. Home and the project pages share it.
-const thing = (n, photo = PROJECTS[n].photo) => `<span class="thing ${n}" style="background-image:url(img/photos/${photo})"></span>`;
-const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].title}</strong><small>${PROJECTS[n].icon ? logo(PROJECTS[n].icon, 24) : ''}${PROJECTS[n].name}</small></span></a></li>`).join('')}</ul>`;
+// One app logo per project. Home and the project pages share it.
+const thing = n => `<img class="thing" src="img/icons/${n}.svg" alt="" width="256" height="256">`;
+const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].title}</strong><small>${PROJECTS[n].name}</small></span></a></li>`).join('')}</ul>`;
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
 
@@ -14,7 +14,7 @@ const guide = p => `<p>${p.need} Change anything in [BRACKETS] to your own. If y
 <div class="turn"><button type="button" data-turn="-1" disabled>Back</button><span>Step 1 of ${p.steps.length}</span><button type="button" data-turn="1">Next</button></div></div>`;
 
 const action = p => `<div class="act">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<a class="btn" href="#testers">Test it before it's out</a><small>${p.soon}</small>`}</div>`;
-const page = (n, p) => `<section class="lead">${thing(n, p.top)}<div><h1 tabindex="-1">${p.title}</h1><p>${p.intro}</p>${action(p)}</div></section>
+const page = (n, p) => `<section class="lead">${thing(n)}<div><h1 tabindex="-1">${p.title}</h1><p>${p.intro}</p>${action(p)}</div></section>
 <div class="work"><section class="toy ${p.toy}" id="toy" aria-label="Try it"></section>
 <section class="rest"><div class="rows">${p.steps ? row('Build your own', `${p.steps.length} steps with starter prompts`, guide(p), 'build') : ''}${p.shot ? row(...p.shot.slice(0, 2), `<img class="shot" src="img/${p.shot[2]}" alt="${p.shot[3]}" width="560" height="1209" loading="lazy">`) : ''}${p.reel ? row('Watch the video', 'How I made it, on Instagram', reel(p.reel, p.title)) : ''}${p.wrong ? row('What went wrong', 'The parts that broke on me', `<ul>${p.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`) : ''}${p.facts ? row('The numbers', 'What came out of it', `<dl>${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`) : ''}${(p.more || []).map(([t, u]) => `<a class="row" href="${u}">${t}</a>`).join('')}</div>
 <p class="made"><span>Built with</span>${p.made.map(([t, f]) => `<span>${logo(f)}${t}</span>`).join('')}</p>
