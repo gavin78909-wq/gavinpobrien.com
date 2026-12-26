@@ -16,3 +16,5 @@ My personal site: things I built with AI and how to build your own. Plain HTML, 
 When you change a `.js` or `.css` file, raise the `?v=` number in `index.html`, so phones do not mix old and new files.
 
 Hosted free on GitHub Pages. A change to `main` goes live in a minute or two.
+
+The closet prompt is `CLOSET_PROMPT` at the top of `projects.js`. Two blind test builds on December 26, 2026 made all 7 pages from it. Its scoring numbers match the closet's own rules, so test again after changing them.
