@@ -9,8 +9,8 @@ const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" da
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
 
-const guide = p => `<p>${p.need} Change anything in [BRACKETS] to your own. If you get stuck, paste the error back and ask Claude to fix it.</p>
-<div class="guide">${p.steps.map(([h, t, q], i) => `<section${i ? ' hidden' : ''}><h3 tabindex="-1">${h}</h3><p>${t}</p>${q ? `<div class="prompt"><pre>${q}</pre><button type="button" class="btn copy">Copy prompt</button></div>` : ''}</section>`).join('')}
+const guide = p => `<p>${p.need}${p.steps.some(x => /\[[A-Z]{3}/.test(x[2])) ? ' Change anything in [BRACKETS] to your own.' : ''} If you get stuck, paste the error back and ask Claude to fix it.</p>
+<div class="guide">${p.steps.map(([h, t, q], i) => `<section${i ? ' hidden' : ''}><h3 tabindex="-1">${h}</h3><p>${t}</p>${q ? `<div class="prompt"><pre${q.length > 1500 ? ' tabindex="0" aria-label="The prompt"' : ''}>${q}</pre><button type="button" class="btn copy">Copy prompt</button></div>` : ''}</section>`).join('')}
 <div class="turn"><button type="button" data-turn="-1" disabled>Back</button><span>Step 1 of ${p.steps.length}</span><button type="button" data-turn="1">Next</button></div></div>`;
 
 const action = p => `<div class="act">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<a class="btn" href="#testers">Test it before it's out</a><small>${p.soon}</small>`}</div>`;
