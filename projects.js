@@ -50,7 +50,7 @@ const PROJECTS = {
     toy: 'training',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
     intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
-    link: ['Try it with sample data', 'https://train-or-rest.vercel.app/'],
+    link: ['Try it with sample data', 'https://train-or-rest.vercel.app/?sample'],
     shot: ['See my page', 'One day in December, on my phone', 'today.jpg', 'My training page on a phone. The readiness score is 84 out of 100 and it says Push.'],
     reel: 'DhMP3jzNiBg',
     need: 'You need a Garmin watch, a computer, a free GitHub account and a paid monthly Claude plan that includes Claude Code. No coding.',
