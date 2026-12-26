@@ -2,13 +2,14 @@
 // Without one, the page has no video row.
 // shot is optional: a row with one phone screenshot (label, hint, file, description).
 // facts is optional: only use it for numbers that were measured.
-// The logo on each tile is img/icons/<project>.svg. made is the "Built with" list (files in img/logos/).
+// The logo on each tile is img/icons/<project>.svg, or the file named in icon. made is the "Built with" list (files in img/logos/).
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 const PROJECTS = {
   gym: {
     title: 'Am I\u00a0getting stronger?',
     name: 'Progressive Overload',
+    icon: 'progressive-overload.webp',
     toy: 'gym',
     made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
     intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',

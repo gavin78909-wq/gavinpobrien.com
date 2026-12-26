@@ -4,7 +4,7 @@ const title = document.title, still = matchMedia('(prefers-reduced-motion:reduce
 
 const logo = (file, size = 22) => `<img src="img/logos/${file}" alt="" width="${size}" height="${size}">`;
 // One app logo per project. Home and the project pages share it.
-const thing = n => `<img class="thing" src="img/icons/${n}.svg" alt="" width="256" height="256">`;
+const thing = n => `<img class="thing" src="img/icons/${PROJECTS[n].icon || `${n}.svg`}" alt="" width="256" height="256">`;
 const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].name}</strong><small>${PROJECTS[n].title}${PROJECTS[n].note ? ` ${PROJECTS[n].note}` : ''}</small></span></a></li>`).join('')}</ul>`;
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
