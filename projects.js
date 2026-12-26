@@ -75,6 +75,7 @@ const PROJECTS = {
       ['Keep it honest', 'Prices change. This is what makes people trust it. Your computer has to be on for a daily check, unless you ask Claude to run it online.', 'Set up a daily check that opens each place\'s source page and flags anything that looks different. It must never change a price or an hour by itself. Give me a short list to review.'],
     ],
     wrong: ['It started as a map of happy hours, free museums and cheap eats. It got better when it only did cheap drinks.', 'Apple asked for more information and a recording from a real iPhone.', 'The first full check flagged 44 places. I kept 37 as they were, fixed two and removed two. Three could not be confirmed.'],
+    more: [['Get help with the app', '/support/']],
     credit: 'For adults 21 and older. Please drink responsibly.',
   },
 };

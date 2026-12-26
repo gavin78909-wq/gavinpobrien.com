@@ -8,6 +8,7 @@ My personal site: things I built with AI and how to build your own. Plain HTML, 
 - `fonts/`: Barlow, free to use (license inside).
 - `404.html`, `robots.txt`, `sitemap.xml`: the wrong-link page and what Google reads.
 - Add `/prompts` to a project link to open its guide, such as gavinpobrien.com/#closet/prompts.
+- `support/`: the App Store support page for Five Dollar Pint. When the app gets accounts, update the data answer.
 - `closet/`, `training/`, `pint/`, `gym/`, `prompts/`: short links for reels, such as gavinpobrien.com/closet.
 
 When you change a `.js` or `.css` file, raise the `?v=` number in `index.html`, so phones do not mix old and new files.
