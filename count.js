@@ -12,7 +12,6 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']});
   gtag('js', new Date());
-  gtag('config', ID, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false});
   const tag = document.createElement('script'); tag.async = true; tag.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`; document.head.append(tag);
 
   // Short links such as /prompts/ save where the visitor came from before they forward.
@@ -37,8 +36,11 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
     const [path, name] = place();
     if (path === last) return;
     const tags = !last && String(query) ? `?${query}` : '';
-    gtag('set', {page_location: `https://gavinpobrien.com${path}${tags}`, page_title: name, page_referrer: last ? where : came});
-    gtag('event', 'page_view');
+    const page = {page_location: `https://gavinpobrien.com${path}${tags}`, page_title: name, page_referrer: last ? where : came};
+    // Google only reads the tags if the very first message carries them, so they go in the setup too.
+    if (!last) gtag('config', ID, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, ...page});
+    gtag('set', page);
+    gtag('event', 'page_view', page);
     last = path; where = `https://gavinpobrien.com${path}`;
   };
   view(); addEventListener('hashchange', view);
