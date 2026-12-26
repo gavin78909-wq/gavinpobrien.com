@@ -5,7 +5,7 @@ const title = document.title, still = matchMedia('(prefers-reduced-motion:reduce
 const logo = (file, size = 22) => `<img src="img/logos/${file}" alt="" width="${size}" height="${size}">`;
 // One app logo per project. Home and the project pages share it.
 const thing = n => `<img class="thing" src="img/icons/${n}.svg" alt="" width="256" height="256">`;
-const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].name}</strong><small>${PROJECTS[n].title}</small></span></a></li>`).join('')}</ul>`;
+const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" data-to="${n}">${thing(n)}<span class="tag"><strong>${PROJECTS[n].name}</strong><small>${PROJECTS[n].title}${PROJECTS[n].note ? ` ${PROJECTS[n].note}` : ''}</small></span></a></li>`).join('')}</ul>`;
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
 
@@ -14,13 +14,13 @@ const guide = p => `<p>${p.need} Change anything in [BRACKETS] to your own. If y
 <div class="turn"><button type="button" data-turn="-1" disabled>Back</button><span>Step 1 of ${p.steps.length}</span><button type="button" data-turn="1">Next</button></div></div>`;
 
 const action = p => `<div class="act">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<a class="btn" href="#testers">Test it before it's out</a><small>${p.soon}</small>`}</div>`;
-const page = (n, p) => `<section class="lead">${thing(n)}<div><h1 tabindex="-1">${p.title}</h1><p>${p.intro}</p>${action(p)}</div></section>
+const page = (n, p) => `<section class="lead">${thing(n)}<div class="name"><h1 tabindex="-1">${p.name}</h1><p>${p.title}${p.note ? ` ${p.note}` : ''}</p></div><div class="intro"><p>${p.intro}</p>${action(p)}</div></section>
 <div class="work"><section class="toy ${p.toy}" id="toy" aria-label="Try it"></section>
 <section class="rest"><div class="rows">${p.steps ? row('Build your own', `${p.steps.length} steps with starter prompts`, guide(p), 'build') : ''}${p.shot ? row(...p.shot.slice(0, 2), `<img class="shot" src="img/${p.shot[2]}" alt="${p.shot[3]}" width="560" height="1209" loading="lazy">`) : ''}${p.reel ? row('Watch the video', 'How I made it, on Instagram', reel(p.reel, p.title)) : ''}${p.wrong ? row('What went wrong', 'The parts that broke on me', `<ul>${p.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`) : ''}${p.facts ? row('The numbers', 'What came out of it', `<dl>${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`) : ''}${(p.more || []).map(([t, u]) => `<a class="row" href="${u}">${t}</a>`).join('')}</div>
 <p class="made"><span>Built with</span>${p.made.map(([t, f]) => `<span>${logo(f)}${t}</span>`).join('')}</p>
 ${p.credit ? `<p class="credit">${p.credit}</p>` : ''}</section></div>
 ${p.screens ? `<section class="screens" aria-label="Screens from the app" tabindex="0">${p.screens.map(([f, alt]) => `<img src="img/${f}" alt="${alt}" width="488" height="1060" loading="lazy">`).join('')}</section>` : ''}
-<nav class="others" aria-label="Other projects"><h2>What else is on the shelf</h2>${shelf(names.filter(x => x !== n))}</nav>`;
+<nav class="others" aria-label="Other projects"><h2>More projects</h2>${shelf(names.filter(x => x !== n))}</nav>`;
 
 let was = '', homeY = 0;
 history.scrollRestoration = 'manual'; // so going back lands where you left the shelf
@@ -29,7 +29,7 @@ const draw = () => {
   if (p && !from) homeY = scrollY;
   was = p ? id : '';
   $('front').hidden = !!p; $('project').hidden = !p; $('back').hidden = !p; $('foot').hidden = !p; $('homefoot').hidden = document.querySelector('header .social').hidden = !!p; // home already has the social buttons at the top
-  document.title = p ? `${p.title.replaceAll('\u00a0', ' ')} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : title;
+  document.title = p ? `${p.name.replaceAll('\u00a0', ' ')} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : title;
   document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
   scrollTo(0, p ? 0 : from ? homeY : scrollY);
   if (p) {

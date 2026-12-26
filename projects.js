@@ -66,12 +66,13 @@ const PROJECTS = {
   },
   pint: {
     title: 'Where can I get a\u00a0$5\u00a0beer?',
-    name: 'Five Dollar Pint (NYC\u00a0only)',
+    name: 'Five Dollar Pint',
+    note: '(NYC\u00a0only)',
     toy: 'pint',
     made: [['Claude Code', 'claude.svg'], ['Expo', 'expo.svg'], ['GitHub', 'github.svg']],
     intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
-    soon: 'It is with Apple for review, so it is not in the App Store yet.',
-    facts: [['679', 'places in the data'], ['555', 'with a beer at $5 or less or a cocktail at $10 or less'], ['11 days', 'from the first line of code to first sending it to Apple']],
+    soon: 'Apple is reviewing it now, so it isn\'t in the App Store yet.',
+    facts: [['677', 'places in the data'], ['553', 'with a beer at $5 or less or a cocktail at $10 or less'], ['11 days', 'from the first line of code to first sending it to Apple']],
     need: 'These are starter prompts based on how my app was made, not my exact messages. You need a computer, a phone and a paid monthly Claude plan that includes Claude Code. Trying it on your own phone is free. Putting an app on the App Store needs an Apple developer account, which is $99 a year.',
     steps: [
       ['Pick your own map', 'Copying mine is less fun than making yours. Free pickup courts, quiet coffee shops, good public bathrooms. Pick something you already hunt for.', ''],
