@@ -12,17 +12,25 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH']});
   gtag('js', new Date());
-  const tag = document.createElement('script'); tag.async = true; tag.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`; document.head.append(tag);
+  gtag('config', ID, {allow_google_signals: false, allow_ad_personalization_signals: false});
 
   // Short links such as /prompts/ save where the visitor came from before they forward.
-  let came = document.referrer; try { came = sessionStorage.came || came; sessionStorage.removeItem('came'); } catch {}
+  let saved = ''; try { saved = sessionStorage.came || ''; sessionStorage.removeItem('came'); } catch {}
+  const from = (saved || document.referrer).split('/')[2] || '';
   // A link with no tags still says Instagram or TikTok when their app opened it.
   if (!query.has('utm_source')) {
-    const app = [['instagram', /instagram/i], ['tiktok', /tiktok|musical_ly|bytedance/i]].find(([, find]) => find.test(navigator.userAgent) || find.test(came.split('/')[2] || ''));
+    const app = [['instagram', /instagram/i], ['tiktok', /tiktok|musical_ly|bytedance/i]].find(([, find]) => find.test(navigator.userAgent) || find.test(from));
     if (app) { query.set('utm_source', app[0]); query.set('utm_medium', 'social'); }
+    else if (saved && from !== location.hostname) { query.set('utm_source', from); query.set('utm_medium', 'referral'); }
   }
-  // Take the tags off the address, so a copied link doesn't count as the ad or post it came from.
-  if (location.search.includes('utm_')) history.replaceState(null, '', location.pathname + location.hash);
+  // Google's tag reads the address by itself and counts the first page. So the tags go in the address first,
+  // and come off again after, so a copied link doesn't count as the post it came from.
+  const address = q => history.replaceState(null, '', location.pathname + (String(q) && `?${q}`) + location.hash);
+  if (query.has('utm_source')) address(query);
+  const clean = () => { const left = new URLSearchParams(location.search); [...left.keys()].filter(k => k.startsWith('utm_')).forEach(k => left.delete(k)); if (location.search.includes('utm_')) address(left); };
+  const tag = document.createElement('script'); tag.async = true; tag.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`;
+  tag.onload = tag.onerror = () => setTimeout(clean, 3000);
+  document.head.append(tag);
 
   const projects = typeof PROJECTS === 'undefined' ? {} : PROJECTS;
   const place = () => {
@@ -31,17 +39,13 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
     if (Object.hasOwn(projects, id)) { const guide = part === 'prompts' && projects[id].steps; return [`/${id}/${guide ? 'prompts/' : ''}`, projects[id].name + (guide ? ' prompts' : '')]; }
     return ({prompts: ['/prompts/', 'Copy the prompts'], watch: ['/watch/', 'Watch me build'], testers: ['/testers/', 'Try my next apps'], about: ['/about/', "Who's Gavin?"]})[id] || ['/', 'Home'];
   };
-  let last = '', where = '';
+  // The first page is already counted, unless it is a page inside the site, such as /#closet.
+  let last = location.pathname;
   const view = () => {
     const [path, name] = place();
     if (path === last) return;
-    const tags = !last && String(query) ? `?${query}` : '';
-    const page = {page_location: `https://gavinpobrien.com${path}${tags}`, page_title: name, page_referrer: last ? where : came};
-    // Google only reads the tags if the very first message carries them, so they go in the setup too.
-    if (!last) gtag('config', ID, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, ...page});
-    gtag('set', page);
-    gtag('event', 'page_view', page);
-    last = path; where = `https://gavinpobrien.com${path}`;
+    gtag('event', 'page_view', {page_location: `https://gavinpobrien.com${path}`, page_title: name, page_referrer: `https://gavinpobrien.com${last}`});
+    last = path;
   };
   view(); addEventListener('hashchange', view);
 
