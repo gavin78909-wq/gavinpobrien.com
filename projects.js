@@ -140,6 +140,12 @@ const PROJECTS = {
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
+    app: {
+      name: 'Laid Out',
+      icon: 'laid-out.webp',
+      line: 'Don\'t want to build it? I turned this into an iPhone app.',
+      url: 'https://apps.apple.com/us/app/id6852321351',
+    },
     facts: [['29 min', 'from first message to all 43 on a working site'], ['+311', 'new strong outfits from one white oxford shirt, by its own rules']],
     need: 'This is a starter prompt based on how my closet works, not my exact messages. You need a computer, your phone camera, a free Google account and a paid monthly Claude plan that includes Claude Code. No coding. The prompt has Claude install free software that turns your photos into clean store pictures. On a Mac with an Apple chip (M1 or newer), macOS 14 or newer and 16 GB of memory, a free AI also redraws your clothes as steam-pressed store photos. Other computers get clean cutouts of your real photos.',
     steps: [
@@ -153,7 +159,7 @@ const PROJECTS = {
       ['Share it, if you want to', 'It runs on your computer, not your phone, until you do this. You will probably need a free account somewhere, such as GitHub.', 'I want to share a view-only copy of my closet online for free, so I can also open it on my phone. Before you publish anything, list exactly what other people would be able to see. Leave out sizes, my location, what I wore, my ratings, my original photos and notes about condition. Wait for me to say yes.'],
     ],
     wrong: ['The image tool ran out of free credits after four pieces. The other 39 were done with a free AI model running on my Mac.', 'It described a check shirt wrong and drew the wrong collar. Always compare the picture to the real thing.', 'A hoodie grew a pocket it does not have.', 'The first calendar repeated outfits 26 times in 32 days.'],
-    credit: 'The first version started from an open source project by tandpfun: <a href="https://github.com/tandpfun/wardrobe">github.com/tandpfun/wardrobe</a>.',
+    credit: 'App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. The first version started from an open source project by tandpfun: <a href="https://github.com/tandpfun/wardrobe">github.com/tandpfun/wardrobe</a>.',
   },
   training: {
     title: 'Train hard or take it easy?',
