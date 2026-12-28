@@ -6,16 +6,24 @@
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
 // The closet prompt. Its numbers match the wardrobe repo (src/stylist/engine.js, whatif.js, scripts/press). If a rule changes there, change it here.
-const CLOSET_PROMPT = `Build me a website that dresses me from my own clothes. It runs on this computer, and this folder has photos of my clothes, one piece per photo.
+const CLOSET_PROMPT = `Build me a website that dresses me from my own clothes. It runs on this computer, in this folder. Photos of my clothes are in my Google Drive, in a folder called My Closet, one piece per photo.
 
 I have never coded. Do the work yourself, explain things in plain words, and never tell me to open Terminal or edit a file. First, without asking me anything, save this whole message word for word as PLAN.md in this folder, so nothing gets lost if the chat gets long. Keep a checklist of the stages in PROGRESS.md. If I say "keep going", read both and carry on from there.
 
 RULES
-- Never change, move or delete my original photos.
+- Never change, move, share or delete my original photos, here or in Google Drive.
 - Use free tools only, and install them inside this folder, with their caches and Python too (UV_CACHE_DIR, UV_PYTHON_INSTALL_DIR, HF_HOME, U2NET_HOME, npm_config_cache).
 - Never publish anything, and never send my photos to another service.
 - Never invent a logo, pocket, stripe or collar. If a photo doesn't show something, say so.
 - Then check what this computer is and what it already has, send me one message, and wait. In it, ask what I wear on weekdays (office, casual or uniform) and if there is anything I never want to wear. List everything you need to install with sizes and about how long it all takes, and ask for one yes to all of it. After I answer, build to the end without more questions.
+
+GET MY PHOTOS
+Do this right after you save PLAN.md, before you ask me anything else.
+- If this folder already has photos of clothes in it, use those and skip the rest of this part.
+- Otherwise use the Google Drive connector. Find the folder called My Closet, list everything in it, page after page until there is no more, and download every photo at full size into a folder here called photos, with the same names. The download tool saves each file on this computer, so copy that saved file. Never type out what is in it.
+- If Google Drive isn't connected, tell me exactly where to click in the Claude app to connect it, then wait until I say done. If the download tool can't be used, tell me how to download the folder from drive.google.com and drop it in here.
+- If there are two folders with that name, or none, ask me which one to use.
+- Check that you have as many photos as the Drive folder does and that every one opens. Tell me the number.
 
 STAGE 1: THE CATALOG
 Look at every photo yourself. iPhone photos are often HEIC, so make JPG copies to look at. If a photo shows two pieces, a person, or half a garment, tell me and carry on with the rest. Save one record per piece in data/closet.json:
@@ -110,7 +118,7 @@ Like a clothing store's catalog, not a dashboard. My original is at https://gavi
 STAGE 6: CHECK IT AND HAND IT OVER
 - Run the tests. Then open the site yourself, at computer and phone size, and use every page: do the swipes, check that thumbs change later picks, check a hot, a freezing and a rainy day, reload and check that everything was saved. Fix what is wrong before you tell me it's done.
 - Put a "My Closet" file on my Desktop that starts the site and opens it when I double-click (My Closet.command on a Mac, My Closet.bat on Windows). Tell me a plain text window opens with it, and that it has to stay open while I use the site.
-- Write CLAUDE.md in this folder so any new chat here knows how it works, and understands "import my clothes" for new photos (stages 1 and 2 for the new ones only), "what should I wear?" and "back up my closet".
+- Write CLAUDE.md in this folder so any new chat here knows how it works, and understands "import my clothes" for new photos (get the ones in the Google Drive folder that aren't here yet, then stages 1 and 2 for those only), "what should I wear?" and "back up my closet".
 - Then open the site for me, and tell me what works, which photos to retake and anything you had to guess.`;
 const PROJECTS = {
   gym: {
@@ -133,13 +141,15 @@ const PROJECTS = {
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
     facts: [['29 min', 'from first message to all 43 on a working site'], ['+311', 'new strong outfits from one white oxford shirt, by its own rules']],
-    need: 'This is a starter prompt based on how my closet works, not my exact messages. You need a computer, your phone camera and a paid monthly Claude plan that includes Claude Code. No coding, and the tools it uses are free. On a Mac with an Apple chip (M1 or newer), macOS 14 or newer and 16 GB of memory, a free AI also redraws your clothes as steam-pressed store photos. Other computers get clean cutouts of your real photos.',
+    need: 'This is a starter prompt based on how my closet works, not my exact messages. You need a computer, your phone camera, a free Google account and a paid monthly Claude plan that includes Claude Code. No coding. The prompt has Claude install free software that turns your photos into clean store pictures. On a Mac with an Apple chip (M1 or newer), macOS 14 or newer and 16 GB of memory, a free AI also redraws your clothes as steam-pressed store photos. Other computers get clean cutouts of your real photos.',
     steps: [
-      ['Photograph your clothes', 'One piece per photo, off the hanger, laid flat with the front showing. Use daylight and a plain floor or bed that isn\'t the same color as the clothes. Start with 10 to 20: some tops, some pants, a jacket and shoes. On your computer, make a folder called My Closet in your home folder and put the photos in it.', ''],
-      ['Open the folder in Claude', 'Do this on the computer. Install the <a href="https://claude.com/download">Claude app</a>, sign in and click Code at the top. Under the message box, pick Local, then Open folder, and choose My Closet.', ''],
-      ['Paste the prompt', 'It\'s long because it has my closet\'s outfit rules, pages and picture settings in it. Just copy it all. Claude asks two quick questions and for one yes to install the free tools, and your computer may ask you to allow a few things. A test with 20 photos took about 25 minutes, not counting the store photos, which add a big download and about a minute a piece.', CLOSET_PROMPT],
+      ['Photograph your clothes', 'One piece per photo, off the hanger, laid flat with the front showing. Use daylight and a plain floor or bed that isn\'t the same color as the clothes. Start with 10 to 20: some tops, some pants, a jacket and shoes.', ''],
+      ['Upload them to Google Drive', 'In the Google Drive app on your phone, tap the plus and make a folder called My Closet. Open it, tap the plus again, choose Upload, and pick your photos. Keep the folder private. You don\'t need to share it.', ''],
+      ['Give Claude access', 'Do this on the computer. Install the <a href="https://claude.com/download">Claude app</a> and sign in. Open Settings, then Connectors, find Google Drive and connect it with the same Google account.', ''],
+      ['Open Claude Code', 'In the Claude app, click Code at the top. Under the message box, pick Local, then Open folder. Make a new empty folder called My Closet and choose it. Your closet gets built in there.', ''],
+      ['Paste the prompt', 'It\'s long because it has my closet\'s outfit rules, pages and picture settings in it. Just copy it all. Claude gets your photos from Google Drive, asks two quick questions and wants one yes to install the free tools, and your computer may ask you to allow a few things. A test with 20 photos took about 25 minutes, not counting the store photos, which add a big download and about a minute a piece.', CLOSET_PROMPT],
       ['If it stops', 'Long builds can hit your plan\'s limit. Wait until it resets, then paste this in the same chat. It saved the plan in your folder, so nothing is lost.', 'Keep going. Read PLAN.md and PROGRESS.md in this folder and carry on from where you stopped.'],
-      ['Teach it your taste', 'When it\'s done, your closet opens. Tell it where you are, so it knows the weather. Then swipe through 12 outfits: right if you like it, left if you don\'t. The thumbs on every outfit keep teaching it. To add clothes later, put new photos in the folder and paste this.', 'Import my clothes.'],
+      ['Teach it your taste', 'When it\'s done, your closet opens. Tell it where you are, so it knows the weather. Then swipe through 12 outfits: right if you like it, left if you don\'t. The thumbs on every outfit keep teaching it. To add clothes later, put new photos in the Google Drive folder and paste this.', 'Import my clothes.'],
       ['Share it, if you want to', 'It runs on your computer, not your phone, until you do this. You will probably need a free account somewhere, such as GitHub.', 'I want to share a view-only copy of my closet online for free, so I can also open it on my phone. Before you publish anything, list exactly what other people would be able to see. Leave out sizes, my location, what I wore, my ratings, my original photos and notes about condition. Wait for me to say yes.'],
     ],
     wrong: ['The image tool ran out of free credits after four pieces. The other 39 were done with a free AI model running on my Mac.', 'It described a check shirt wrong and drew the wrong collar. Always compare the picture to the real thing.', 'A hoodie grew a pocket it does not have.', 'The first calendar repeated outfits 26 times in 32 days.'],
