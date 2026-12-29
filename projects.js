@@ -123,6 +123,29 @@ STAGE 6: CHECK IT AND HAND IT OVER
 - Put a "My Closet" file on my Desktop that starts the site and opens it when I double-click (My Closet.command on a Mac, My Closet.bat on Windows). Tell me a plain text window opens with it, and that it has to stay open while I use the site.
 - Write CLAUDE.md in this folder so any new chat here knows how it works, and understands "import my clothes" for new photos (get the ones in the Google Drive folder that aren't here yet, then stages 1 and 2 for those only), "what should I wear?" and "back up my closet".
 - Then open the site for me, and tell me what works, which photos to retake and anything you had to guess.`;
+// The Instagram DM prompt. It describes how my own script works (AIS-OS repo, scripts/instagram-replies).
+const DM_PROMPT = `Build me a free replacement for ManyChat that runs on my own computer. I can't code, so explain things simply and do as much as you can yourself.
+
+What it does: when someone comments my word on any of my Instagram posts, it sends them one DM with my link, then leaves a short reply under their comment.
+
+First ask me for: my Instagram username, my second account's username for testing, my word, my link, the DM text, the short reply, and whether I'm on Mac or Windows.
+
+Rules:
+- Use only Instagram's official API. Never ask for my Instagram password and never automate the website or app.
+- A plain Python script that checks for new comments every minute. No AI while it runs and no paid services.
+- One DM per person per post. Save each send before it happens. If it's unclear whether a DM went out, don't send it again.
+- Only answer comments made after I turn it on. Skip my own comments. Don't miss my word when it's a reply under someone else's older comment.
+- Stop at 200 DMs an hour.
+- Keep the key in my computer's password store. Never put it in a file, a log or this chat.
+- Start in a practice mode that sends nothing. Then a test mode that only answers my second account. Go live only when I say so.
+- Give me commands for status, pause and resume.
+- Make it start by itself when I log in. Keep it out of Desktop, Documents and Downloads, because a Mac can block background programs there.
+
+Test it against a pretend Instagram first. Don't contact the real Instagram at all until those tests pass and I say I'm ready.
+
+Then walk me through Meta's setup one click at a time. Check Meta's current docs first, because the screens change. I need a creator or business account, a Meta developer app with the Instagram use case, and a key that can read my posts and comments, reply, and send messages. It's only for my own account.
+
+Before going live, remind me to turn off ManyChat or any other auto-reply, so nobody gets two DMs. Then have me comment from a second account and check that the DM arrived.`;
 const PROJECTS = {
   gym: {
     title: 'Am I\u00a0getting stronger?',
@@ -209,8 +232,28 @@ const PROJECTS = {
     more: [['Test new versions first', '#testers'], ['Get help with the app', '/support/']],
     credit: 'For adults 21 and older. Please drink responsibly.',
   },
+  dm: {
+    title: 'Can my DMs send themselves?',
+    name: 'Instagram DM Automator',
+    toy: 'dm',
+    made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
+    intro: 'When someone comments a word on my videos, they get a DM with the link. I used ManyChat for that, but its free plan covers 25 people a month and then it\'s $17 a month. So I had Claude build my own.',
+    lead: 'Build your own',
+    facts: [['41 sec', 'from the first stranger\'s comment to the DM in their inbox'], ['$0', 'a month, on top of the Claude plan I already have']],
+    need: 'This is a starter prompt based on how mine works, not my exact messages. You need a computer that can stay on, a paid monthly Claude plan that includes Claude Code, a free creator or business Instagram account, a Facebook login for Meta\'s site, and a second Instagram account to test with. No coding. It does one job: someone comments a word, and they get your link. It doesn\'t do ManyChat\'s longer chats.',
+    steps: [
+      ['Switch your Instagram', 'It has to be a creator or business account, which is free. In the Instagram app, open Settings, then Account type and tools. If you already see your views and insights, you\'re set.', ''],
+      ['Open Claude Code', 'Install the <a href="https://claude.com/download">Claude app</a> on your computer, sign in and click Code at the top. Under the message box, pick Local, then Open folder. Make a new empty folder called DM Automator and choose it.', ''],
+      ['Paste the prompt', 'Claude asks for your two usernames, your word, your link and what to say. Then it builds everything and tests it on a pretend Instagram, so nobody gets a message yet.', DM_PROMPT],
+      ['Get your key from Meta', 'This is the annoying part. Meta owns Instagram, and it wants you to sign in, make an app and copy a key, which is a long password for your own account. Claude tells you what to click. Never paste the key in the chat.', 'I\'m ready to connect Instagram. Walk me through Meta\'s setup one click at a time, and wait for me after each one.'],
+      ['Test it, then turn it on', 'Turn off ManyChat or any other auto-reply first, or people get two DMs. Then comment your word from your second account.', 'Turn on test mode for my second account. I\'ll comment the word now. Check that the DM arrived, then ask me before you go live.'],
+      ['Leave your computer on', 'It only works while your computer is on, awake and online. To stop it for a while, paste this.', 'Pause the replies, and tell me how to start them again.'],
+    ],
+    wrong: ['Claude built the sign-in the old way first. Meta had changed it for new apps, so that part had to be redone.', 'I had it answer every comment with AI at first. I took that out, so now it only answers one word and I answer the rest myself.'],
+    credit: 'Not affiliated with Instagram, Meta or ManyChat. ManyChat prices checked in December 2026.',
+  },
 };
 // The prompt guides on the home page: which project, and what you end up with.
-const GUIDES = [['closet', 'A closet that picks your outfit'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of cheap drinks in your city']];
+const GUIDES = [['closet', 'A closet that picks your outfit'], ['dm', 'DMs that send your link by themselves'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of cheap drinks in your city']];
 // Reels on the home page: the code from the Instagram link, and a short title.
 const REELS = [['DhiuKabBcit', 'Build your own closet'], ['Dhbo8lHh9V_', 'Claude picks my outfits'], ['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];

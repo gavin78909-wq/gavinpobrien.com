@@ -13,7 +13,7 @@ My personal site: things I built with AI and how to build your own. Plain HTML, 
 - Tester signups: the form in `index.html` goes to a Google Form, and a script in its response sheet emails people and invites them in TestFlight (AIS-OS repo, `scripts/tester-signups`). A new app needs a checkbox here and a row on the sheet's Apps tab, with the same name.
 - `count.js`: counts visits, guide opens, prompt copies and app taps with Google Analytics (property gavinpobrien.com). Open gavinpobrien.com/?me once on your own devices so they are not counted.
 - Links you post: add `?utm_source=instagram&utm_medium=manychat&utm_campaign=closet-reel` after the address, before any `#`, and change the campaign name for each post.
-- `closet/`, `training/`, `pint/`, `gym/`, `prompts/`, `testers/`: short links for reels, such as gavinpobrien.com/closet.
+- `closet/`, `dm/`, `training/`, `pint/`, `gym/`, `prompts/`, `testers/`: short links for reels, such as gavinpobrien.com/closet.
 
 When you change a `.js` or `.css` file, raise the `?v=` number in `index.html`, so phones do not mix old and new files.
 

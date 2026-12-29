@@ -5,6 +5,7 @@ const {PROJECTS, GUIDES} = new Function(readFileSync('projects.js', 'utf8') + ';
 const v = readFileSync('index.html', 'utf8').match(/style\.css\?v=(\d+)/)[1];
 const about = {
   closet: ['Build your own virtual closet with AI', 'Free prompts and 8 steps to build a closet that picks your outfit from the weather. No coding.', 'Photograph your clothes, and Claude builds a site that picks your outfit from the weather and the day.'],
+  dm: ['Build your own ManyChat with AI', 'A free prompt and 6 steps to send people your link when they comment a word on Instagram. No coding.', 'Someone comments your word on Instagram, and Claude\'s script sends them your link. No monthly fee on top of Claude.'],
   training: ['Build your own Garmin training dashboard with AI', 'A free template and 5 steps to turn your Garmin numbers into one page that says how hard to train today. No coding.', 'One page with your own Garmin numbers that tells you how hard to go today.'],
   pint: ['Build your own map app with AI', 'Free prompts and 6 steps to build a phone app that maps cheap drinks, or anything else, in your city. No coding.', 'A phone app that maps cheap drinks in your city, or anything else you hunt for.'],
 };

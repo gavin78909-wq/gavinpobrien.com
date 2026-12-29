@@ -1,4 +1,4 @@
-// The four things people can play with. Each one gets an empty box and fills it.
+// The things people can play with. Each one gets an empty box and fills it.
 const TOYS = {
   // Outfits from my closet. The pictures and notes are in toy-data.js.
   closet(box) {
@@ -57,6 +57,22 @@ const TOYS = {
     };
     hood.addEventListener('change', () => { n = 0; draw(); });
     go.addEventListener('click', () => { n++; draw(); });
+    draw();
+  },
+
+  // The same rule my script uses (AIS-OS, scripts/instagram-replies): only the whole word counts. Nothing typed here is sent or saved.
+  dm(box) {
+    const replies = ['Sent! Check your DMs.', 'Just messaged you the link.', 'Check your messages, it\'s there.'];
+    let n = 0;
+    box.innerHTML = `<form><label for="comment">Comment 2027 on my video</label><input id="comment" maxlength="60" autocomplete="off" value="2027 please"><button class="btn line go">Post the comment</button></form>
+<div class="chat" role="status"></div><p class="hint">This is a copy to play with. Nothing is posted, sent or saved.</p>`;
+    const chat = box.querySelector('.chat'), input = box.querySelector('input');
+    const draw = () => {
+      const hit = /\b2027\b/.test(input.value);
+      chat.innerHTML = hit ? `<span>The reply under it</span><p>${replies[n++ % replies.length]}</p><span>The DM</span><p>Hey, thanks for the comment. You can find all the prompts here. <b>Get the prompts</b></p>`
+        : '<span>No DM</span><p class="none">It only answers the word 2027. I read this one myself.</p>';
+    };
+    box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); draw(); });
     draw();
   },
 
