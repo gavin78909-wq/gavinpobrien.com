@@ -49,14 +49,14 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
   };
   view(); addEventListener('hashchange', view);
 
-  const project = () => { const id = location.hash.slice(1).split('/')[0]; return Object.hasOwn(projects, id) ? id : 'none'; };
+  const project = () => { const id = document.body.dataset.guide || location.hash.slice(1).split('/')[0]; return document.body.dataset.guide || Object.hasOwn(projects, id) ? id : 'none'; };
   const count = (name, item) => gtag('event', name, {project: project(), item: String(item).trim().slice(0, 90)});
 
   document.addEventListener('click', e => {
     const copy = e.target.closest('.copy'), link = e.target.closest('a[href]');
     const send = e.target.closest('[data-send]');
     if (send) count('send_guide', send.dataset.send);
-    if (copy) count('copy_prompt', copy.closest('section')?.querySelector('h3')?.textContent || 'prompt');
+    if (copy) count('copy_prompt', copy.closest('section')?.querySelector('h2,h3')?.textContent || 'prompt');
     if (!link) return;
     if (link.protocol === 'mailto:') count('email_tap', 'support');
     else if (link.hostname === 'apps.apple.com') count('app_store_tap', link.pathname.includes('6850057753') ? 'Orbit' : 'Progressive Overload');
@@ -67,6 +67,7 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
     if (e.target.id === 'build') count('open_guide', projects[project()]?.name || 'guide');
     else count('open_row', e.target.querySelector('summary span').firstChild.textContent);
   }, true);
+  if (document.body.dataset.guide) count('open_guide', document.title.split(' | ')[0]);
   const tried = new Set();
   document.addEventListener('click', e => { if (e.target.closest('.toy button') && !tried.has(project())) { tried.add(project()); count('try_it', project()); } }, true);
   document.getElementById('join')?.addEventListener('submit', e => {
