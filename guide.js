@@ -1,14 +1,7 @@
-// The guide pages, and the "Email me the next guide" form on them and on the home page.
+// The buttons on the guide pages.
 {
-// Where new emails go. Empty until there is a list to send them to. While it is empty, nothing is sent or saved.
-const LIST = null;
 const said = document.getElementById('said');
-document.addEventListener('submit', e => {
-  if (!e.target.matches('.news')) return;
-  e.preventDefault();
-  e.target.querySelector('[role=status]').textContent = LIST ? '' : "This isn't switched on yet, so nothing was sent.";
-});
-if (document.body.dataset.guide) document.addEventListener('click', async e => {
+document.addEventListener('click', async e => {
   const b = e.target.closest('button'), words = b?.textContent;
   if (!b) return;
   if (b.classList.contains('copy')) {

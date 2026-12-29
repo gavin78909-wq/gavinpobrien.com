@@ -31,7 +31,6 @@ for (const [n] of GUIDES) {
 <button type="button" class="btn line carry" data-send="${n}">Send this to my computer</button>
 <details><summary><span>What you need<small>Read this before you start</small></span></summary><div class="in"><p>${p.need}${brackets} If you get stuck, paste the error back and ask Claude to fix it.</p></div></details>
 ${steps}
-<form class="news"><h2>Want the next one?</h2><p>I'll email you when I make a new guide. Nothing else.</p><label for="news">Your email</label><div class="send"><input type="email" id="news" required maxlength="200" autocomplete="email" placeholder="you@example.com"><button class="btn">Email me</button></div><p role="status"></p></form>
 </main>
 <footer><a href="/">See what else I've built</a><a href="https://www.instagram.com/gavinpobrien_/">Instagram</a></footer>
 <p id="said" class="sr" role="status"></p>
