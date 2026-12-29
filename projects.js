@@ -128,19 +128,20 @@ const DM_PROMPT = `Build me a free replacement for ManyChat that runs on my own 
 
 What it does: when someone comments my word on any of my Instagram posts, it sends them one DM with my link, then leaves a short reply under their comment.
 
-First ask me for: my Instagram username, my word, my link, the DM text, and whether I'm on Mac or Windows.
+First ask me for: my Instagram username, my second account's username for testing, my word, my link, the DM text, the short reply, and whether I'm on Mac or Windows.
 
 Rules:
 - Use only Instagram's official API. Never ask for my Instagram password and never automate the website or app.
 - A plain Python script that checks for new comments every minute. No AI while it runs and no paid services.
 - One DM per person per post. Save each send before it happens. If it's unclear whether a DM went out, don't send it again.
-- Only answer comments made after I turn it on. Skip my own comments.
+- Only answer comments made after I turn it on. Skip my own comments. Don't miss my word when it's a reply under someone else's older comment.
 - Stop at 200 DMs an hour.
 - Keep the key in my computer's password store. Never put it in a file, a log or this chat.
 - Start in a practice mode that sends nothing. Then a test mode that only answers my second account. Go live only when I say so.
 - Give me commands for status, pause and resume.
+- Make it start by itself when I log in. Keep it out of Desktop, Documents and Downloads, because a Mac can block background programs there.
 
-Test it against a pretend Instagram before connecting mine.
+Test it against a pretend Instagram first. Don't contact the real Instagram at all until those tests pass and I say I'm ready.
 
 Then walk me through Meta's setup one click at a time. Check Meta's current docs first, because the screens change. I need a creator or business account, a Meta developer app with the Instagram use case, and a key that can read my posts and comments, reply, and send messages. It's only for my own account.
 
@@ -243,7 +244,7 @@ const PROJECTS = {
     steps: [
       ['Switch your Instagram', 'It has to be a creator or business account, which is free. In the Instagram app, open Settings, then Account type and tools. If you already see your views and insights, you\'re set.', ''],
       ['Open Claude Code', 'Install the <a href="https://claude.com/download">Claude app</a> on your computer, sign in and click Code at the top. Under the message box, pick Local, then Open folder. Make a new empty folder called DM Automator and choose it.', ''],
-      ['Paste the prompt', 'Claude asks for your username, your word, your link and what the DM should say. Then it builds everything and tests it on a pretend Instagram, so nobody gets a message yet.', DM_PROMPT],
+      ['Paste the prompt', 'Claude asks for your two usernames, your word, your link and what to say. Then it builds everything and tests it on a pretend Instagram, so nobody gets a message yet.', DM_PROMPT],
       ['Get your key from Meta', 'This is the annoying part. Meta owns Instagram, and it wants you to sign in, make an app and copy a key, which is a long password for your own account. Claude tells you what to click. Never paste the key in the chat.', 'I\'m ready to connect Instagram. Walk me through Meta\'s setup one click at a time, and wait for me after each one.'],
       ['Test it, then turn it on', 'Turn off ManyChat or any other auto-reply first, or people get two DMs. Then comment your word from your second account.', 'Turn on test mode for my second account. I\'ll comment the word now. Check that the DM arrived, then ask me before you go live.'],
       ['Leave your computer on', 'It only works while your computer is on, awake and online. To stop it for a while, paste this.', 'Pause the replies, and tell me how to start them again.'],
