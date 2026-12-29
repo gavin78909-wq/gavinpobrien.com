@@ -131,7 +131,7 @@ const PROJECTS = {
     store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
     screens: [['app-log.webp', 'Logging sets of squats in the app'], ['app-climb.webp', 'A chart of an estimated bench press max going up'], ['app-stack.webp', 'A strength score with bench press and squat levels']],
     credit: 'App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.',
-    more: [['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
+    more: [['Test new versions first', '#testers'], ['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
   },
   closet: {
     title: 'What should I wear?',
@@ -154,6 +154,7 @@ const PROJECTS = {
       ['Share it, if you want to', 'It runs on your computer, not your phone, until you do this. You will probably need a free account somewhere, such as GitHub.', 'I want to share a view-only copy of my closet online for free, so I can also open it on my phone. Before you publish anything, list exactly what other people would be able to see. Leave out sizes, my location, what I wore, my ratings, my original photos and notes about condition. Wait for me to say yes.'],
     ],
     wrong: ['The image tool ran out of free credits after four pieces. The other 39 were done with a free AI model running on my Mac.', 'It described a check shirt wrong and drew the wrong collar. Always compare the picture to the real thing.', 'A hoodie grew a pocket it does not have.', 'The first calendar repeated outfits 26 times in 32 days.'],
+    more: [['Test Laid Out, my iPhone closet app', '#testers']],
     credit: 'The first version started from an open source project by tandpfun: <a href="https://github.com/tandpfun/wardrobe">github.com/tandpfun/wardrobe</a>.',
   },
   training: {
@@ -174,6 +175,7 @@ const PROJECTS = {
       ['Make it yours', 'When it is done you get a private link, and it updates every morning. If your watch is new, it needs about 30 nights to learn what is normal for you. After that, just ask for changes.', 'I signed up for a new race: [NAME] on [DATE], [DISTANCE]. Update my plan, and tell me which weeks changed.'],
     ],
     wrong: ['On my phone, the menu covered the top of every screen.', 'The daily refresh stopped one morning because it had lost access to my lifting app.', 'My own Garmin key only works for me. Letting other people sign in needs a separate approval.'],
+    more: [['Test Orbit, my iPhone training app', '#testers']],
     credit: 'The numbers on my phone screen are my own, from December 2026. The page you can try uses sample data. Not affiliated with Garmin.',
   },
   pint: {
@@ -195,7 +197,7 @@ const PROJECTS = {
       ['Make it yours', 'It doesn\'t have to be drinks. The same map works for anything you already hunt for, like free basketball courts or quiet coffee shops. Paste this before the first prompt.', 'I am about to paste prompts for a cheap drinks app. I want the same app for [WHAT] in [CITY] instead. Change the rule, the kinds, the prices and the words to fit, leave out the age question if it does not apply, and tell me what you changed.'],
     ],
     wrong: ['It started as a map of happy hours, free museums and cheap eats. It got better when it only did cheap drinks.', 'Apple asked for more information and a recording from a real iPhone.', 'The first full check flagged 44 places. I kept 37 as they were, fixed two and removed two. Three could not be confirmed.'],
-    more: [['Get help with the app', '/support/']],
+    more: [['Test new versions first', '#testers'], ['Get help with the app', '/support/']],
     credit: 'For adults 21 and older. Please drink responsibly.',
   },
 };

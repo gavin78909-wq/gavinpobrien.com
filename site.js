@@ -92,7 +92,7 @@ $('join').addEventListener('submit', async e => {
   button.disabled = true; say.textContent = 'Sending...';
   try {
     await fetch(FORM, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({'entry.1273487628': $('email').value.trim(), 'entry.117408343': apps.join(', ')})});
-    say.textContent = "Sent, thank you. I'll email you when there's a version to try."; $('email').value = '';
+    say.textContent = "Sent, thank you. I'll email you what happens next."; $('email').value = '';
   } catch { say.textContent = "That didn't send. Check your connection and try again."; }
   button.disabled = false;
 });
