@@ -2,6 +2,7 @@
 // Without one, the page has no video row.
 // shot is optional: a row with one phone screenshot (label, hint, file, description).
 // facts is optional: only use it for numbers that were measured.
+// lead is optional: a main button that opens the guide, for pages where most people come to build. The link becomes the second button.
 // watch is optional: the small line under Watch the video.
 // guide is optional: the name of the prompts row, when the prompts build something other than the app on the page.
 // The logo on each tile is img/icons/<project>.svg, or the file named in icon. made is the "Built with" list (files in img/logos/).
@@ -131,7 +132,7 @@ const PROJECTS = {
     made: [['Claude Code', 'claude.svg'], ['Replit', 'replit.svg'], ['GitHub', 'github.svg']],
     intro: 'I lift, and I got tired of doing the math. So I built an iPhone app that takes your last set and tells you what to hit next time. It\'s free, with no paywall and no subscription.',
     store: 'https://apps.apple.com/app/apple-store/id6759585621?pt=128583208&amp;ct=website&amp;mt=8',
-    screens: [['app-log.webp', 'Logging sets of squats in the app'], ['app-climb.webp', 'A chart of an estimated bench press max going up'], ['app-stack.webp', 'A strength score with bench press and squat levels']],
+    screens: [['app-today.webp', 'Leg day in the app: the muscles that are ready, and what to lift for each exercise'], ['app-log.webp', 'Logging sets of squats, with the goal above them'], ['app-exercises.webp', 'The exercise list, with a 3D figure for each lift']],
     credit: 'App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.',
     more: [['Test new versions first', '#testers'], ['Follow the app on Instagram', 'https://www.instagram.com/progressiveoverload_app/']],
   },
@@ -143,6 +144,9 @@ const PROJECTS = {
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
+    lead: 'Build your own',
+    reel: 'DhiuKabBcit',
+    watch: 'How to build your own, on Instagram',
     facts: [['29 min', 'from first message to all 43 on a working site'], ['+311', 'new strong outfits from one white oxford shirt, by its own rules']],
     need: 'This is a starter prompt based on how my closet works, not my exact messages. You need a computer, your phone camera, a free Google account and a paid monthly Claude plan that includes Claude Code. No coding. The prompt has Claude install free software that turns your photos into clean store pictures. On a Mac with an Apple chip (M1 or newer), macOS 14 or newer and 16 GB of memory, a free AI also redraws your clothes as steam-pressed store photos. Other computers get clean cutouts of your real photos.',
     steps: [
@@ -186,11 +190,12 @@ const PROJECTS = {
     title: 'Where can I get a\u00a0$5\u00a0beer?',
     name: 'Five Dollar Pint',
     note: '(NYC\u00a0only)',
+    icon: 'pint.webp',
     toy: 'pint',
     made: [['Claude Code', 'claude.svg'], ['Expo', 'expo.svg'], ['GitHub', 'github.svg']],
     intro: 'Going out in New York is expensive, and the cheap spots are buried in old lists. So I made an iPhone app that puts them on one map, with a source for every price.',
     soon: 'Apple is reviewing it now, so it isn\'t in the App Store yet.',
-    facts: [['677', 'places in the data'], ['553', 'with a beer at $5 or less or a cocktail at $10 or less'], ['11 days', 'from the first line of code to first sending it to Apple']],
+    facts: [['611', 'places on the map, each with a beer at $5 or less or a cocktail or mixed drink at $10 or less'], ['11 days', 'from the first line of code to first sending it to Apple']],
     need: 'These prompts build an app that works like mine, for your city. They were written from my finished app and are not my exact messages. My list of New York places is not included, so Claude builds yours first. You need a computer, a phone and a paid monthly Claude plan that includes Claude Code. Trying it on your own phone is free, but an iPhone needs a free Expo account. Putting an app on the App Store needs an Apple developer account, which is $99 a year.',
     steps: [
       ['Build your list of bars', 'Install the <a href="https://claude.com/download">Claude app</a> on your computer, sign in and click Code at the top. Choose a new empty folder, then paste this with your city in it. The list matters more than the app, and it takes the longest. Not into drinks? Look at the last step first.', 'I want to make a phone app like Five Dollar Pint: a map of cheap drinks in [YOUR CITY]. The rule is beer for $5 or less and cocktails for $10 or less, happy hours included. A well drink (house spirit and mixer) counts as a cocktail. I have never coded, so do the work for me and explain things simply.\n\nBefore any app, build the list. Find 30 bars that fit. Check each bar\'s own website or menu first, then local happy hour guides. If they disagree, the bar\'s own site wins. Save them in data/deals.json. For each bar save:\n- a short id, the name, the neighborhood and the street address\n- latitude and longitude, looked up from the address with a free service that needs no key, such as OpenStreetMap\'s Nominatim. Go one at a time and check that each one lands in the right city\n- the deal times: which days, start and end in 24-hour time. An end earlier than the start means it runs past midnight. If the price is good all day, use the opening hours and mark it as all day\n- each drink: its name, its kind (beer, cocktail, well, wine, combo or food), its price, and its own days or hours if they are shorter. Wine, combos and food are extras: a bar needs a beer or cocktail that fits the rule\n- the name and link of the page you found it on, the exact words on that page that show the price and the times (copied, not rewritten; if the hours are on a second page, save that link too), and today\'s date as last checked\n\nRules:\n- Never guess a price, a day or an hour. No source means no bar. If a page gives no end time for a deal, leave that deal out and tell me.\n- Leave out bars that have closed for good.\n- If you find fewer than 30, tell me. Do not loosen the rule or add weak ones to fill the list.\n\nWhen you are done, show me the list as a table and tell me what you skipped and why.'],
@@ -208,4 +213,4 @@ const PROJECTS = {
 // The prompt guides on the home page: which project, and what you end up with.
 const GUIDES = [['closet', 'A closet that picks your outfit'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of cheap drinks in your city']];
 // Reels on the home page: the code from the Instagram link, and a short title.
-const REELS = [['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];
+const REELS = [['DhiuKabBcit', 'Build your own closet'], ['Dhbo8lHh9V_', 'Claude picks my outfits'], ['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];
