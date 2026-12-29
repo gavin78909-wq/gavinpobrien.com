@@ -137,6 +137,7 @@ const PROJECTS = {
     title: 'What should I wear?',
     name: 'My closet',
     toy: 'closet',
+    icon: 'closet.webp',
     made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
     intro: 'I didn\'t want to think about clothes every morning. So I photographed 43 pieces I own, and now Claude picks my outfit from the weather and the day.',
     link: ['Open my closet', 'https://gavin78909-wq.github.io/closet/'],
