@@ -37,5 +37,5 @@ const BARS = {
   "Upper East Side": [["$4", "Bailey's Corner Pub", "Domestic bottles", "Weekdays, 4 to 7 PM"], ["$4", "Trinity Pub", "Yuengling or Bud Light", "Every day, 5 to 8 PM"], ["$4", "Treadwell Park", "Select 8 oz beers", "Weekdays, 4 to 7 PM"]],
   "Upper West Side": [["$5", "Playa Betty's", "Cans", "Every day, 3 to 6 PM"], ["$5", "Tessa", "Beer", "Every day, 3 to 6 PM"], ["$5", "La Perla Nascosta", "Peroni or Stella", "Sun to Fri, 4 to 6 PM"]],
   "West Village": [["$5", "Bobo", "Kronenbourg Blanc", "Every day, 5 to 7 PM"]],
-  "Williamsburg": [["$3", "Banter Bar", "Carlsberg lager / craft beer of the week", "Weekdays, 12 to 8 PM"], ["$3", "Chino Grande", "Medalla Light", "Sun to Thu, 6 to 7:30 PM"], ["$4", "Tabaré", "Beers", "Every day, 5 to 7 PM"]],
+  "Williamsburg": [["$3", "Banter Bar", "Carlsberg lager / craft beer of the week", "Weekdays, 12 to 8 PM"], ["$3", "Chino Grande", "Medalla Light", "Sun to Thu, 6 to 7:30 PM"], ["$5", "Tabaré", "Beers", "Every day, 5 to 7 PM"]],
 };

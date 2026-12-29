@@ -54,6 +54,8 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
 
   document.addEventListener('click', e => {
     const copy = e.target.closest('.copy'), link = e.target.closest('a[href]');
+    const send = e.target.closest('[data-send]');
+    if (send) count('send_guide', send.dataset.send);
     if (copy) count('copy_prompt', copy.closest('section')?.querySelector('h3')?.textContent || 'prompt');
     if (!link) return;
     if (link.protocol === 'mailto:') count('email_tap', 'support');

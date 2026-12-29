@@ -106,3 +106,5 @@ footer{background:var(--ink);color:var(--bg);padding:14px var(--side);display:fl
 }
 @media(max-width:359px){.logo{font-size:23px;gap:9px;white-space:nowrap}.logo img{width:36px}.social a{width:40px}header{gap:6px}.pick button{font-size:15px}.score b,.tab b{font-size:88px}.score b{width:104px}.signs em{font-size:16px}.send{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Only on phones and tablets: the guides need a computer */
+.carry{display:none;width:100%;height:auto;margin-bottom:18px;text-align:center}@media(pointer:coarse){.carry{display:flex}}

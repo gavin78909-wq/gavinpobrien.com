@@ -9,14 +9,14 @@ const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" da
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
 
-const guide = p => `<p>${p.need}${p.steps.some(x => /\[[A-Z]{3}/.test(x[2])) ? ' Change anything in [BRACKETS] to your own.' : ''} If you get stuck, paste the error back and ask Claude to fix it.</p>
+const guide = (n, p) => `<button type="button" class="btn line carry" data-send="${n}">Send this to my computer</button><p>${p.need}${p.steps.some(x => /\[[A-Z]{3}/.test(x[2])) ? ' Change anything in [BRACKETS] to your own.' : ''} If you get stuck, paste the error back and ask Claude to fix it.</p>
 <div class="guide">${p.steps.map(([h, t, q], i) => `<section${i ? ' hidden' : ''}><h3 tabindex="-1">${h}</h3><p>${t}</p>${q ? `<div class="prompt"><pre${q.length > 1500 ? ' tabindex="0" aria-label="The prompt"' : ''}>${q}</pre><button type="button" class="btn copy">Copy prompt</button></div>` : ''}</section>`).join('')}
 <div class="turn"><button type="button" data-turn="-1" disabled>Back</button><span>Step 1 of ${p.steps.length}</span><button type="button" data-turn="1">Next</button></div></div>`;
 
-const action = p => `<div class="act">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `<a class="btn" href="${p.link[1]}">${p.link[0]}</a>` : `<a class="btn" href="#testers">Test it before it's out</a><small>${p.soon}</small>`}</div>`;
-const page = (n, p) => `<section class="lead">${thing(n)}<div class="name"><h1 tabindex="-1">${p.name}</h1><p>${p.title}${p.note ? ` ${p.note}` : ''}</p></div><div class="intro"><p>${p.intro}</p>${action(p)}</div></section>
+const action = (n, p) => `<div class="act">${p.store ? `<a class="store" href="${p.store}"><img src="img/logos/app-store.svg" alt="Download on the App Store" width="180" height="60"></a>` : p.link ? `${p.lead ? `<a class="btn" href="#${n}/prompts">${p.lead}</a>` : ''}<a class="btn${p.lead ? ' line' : ''}" href="${p.link[1]}">${p.link[0]}</a>` : `<a class="btn" href="#testers">Test it before it's out</a><small>${p.soon}</small>`}</div>`;
+const page = (n, p) => `<section class="lead">${thing(n)}<div class="name"><h1 tabindex="-1">${p.name}</h1><p>${p.title}${p.note ? ` ${p.note}` : ''}</p></div><div class="intro"><p>${p.intro}</p>${action(n, p)}</div></section>
 <div class="work"><section class="toy ${p.toy}" id="toy" aria-label="Try it"></section>
-<section class="rest"><div class="rows">${p.steps ? row(p.guide || 'Build your own', `${p.steps.length} steps with starter prompts`, guide(p), 'build') : ''}${p.shot ? row(...p.shot.slice(0, 2), `<img class="shot" src="img/${p.shot[2]}" alt="${p.shot[3]}" width="560" height="1209" loading="lazy">`) : ''}${p.reel ? row('Watch the video', p.watch || 'How I made it, on Instagram', reel(p.reel, p.title)) : ''}${p.wrong ? row('What went wrong', 'The parts that broke on me', `<ul>${p.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`) : ''}${p.facts ? row('The numbers', 'What came out of it', `<dl>${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`) : ''}${(p.more || []).map(([t, u]) => `<a class="row" href="${u}">${t}</a>`).join('')}</div>
+<section class="rest"><div class="rows">${p.steps ? row(p.guide || 'Build your own', `${p.steps.length} steps with starter prompts`, guide(n, p), 'build') : ''}${p.shot ? row(...p.shot.slice(0, 2), `<img class="shot" src="img/${p.shot[2]}" alt="${p.shot[3]}" width="560" height="1209" loading="lazy">`) : ''}${p.reel ? row('Watch the video', p.watch || 'How I made it, on Instagram', reel(p.reel, p.title)) : ''}${p.wrong ? row('What went wrong', 'The parts that broke on me', `<ul>${p.wrong.map(w => `<li>${w}</li>`).join('')}</ul>`) : ''}${p.facts ? row('The numbers', 'What came out of it', `<dl>${p.facts.map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`) : ''}${(p.more || []).map(([t, u]) => `<a class="row" href="${u}">${t}</a>`).join('')}</div>
 <p class="made"><span>Built with</span>${p.made.map(([t, f]) => `<span>${logo(f)}${t}</span>`).join('')}</p>
 ${p.credit ? `<p class="credit">${p.credit}</p>` : ''}</section></div>
 ${p.screens ? `<section class="screens" aria-label="Screens from the app" tabindex="0">${p.screens.map(([f, alt]) => `<img src="img/${f}" alt="${alt}" width="488" height="1060" loading="lazy">`).join('')}</section>` : ''}
@@ -74,6 +74,15 @@ $('project').addEventListener('click', async e => {
     turn.children[0].disabled = !i; turn.children[1].textContent = `Step ${i + 1} of ${steps.length}`; turn.children[2].disabled = i === steps.length - 1;
     const h = steps[i].querySelector('h3'); h.focus({preventScroll: true});
     if (h.getBoundingClientRect().top < 0) h.scrollIntoView();
+  }
+  // The guides need a computer, and most people arrive on a phone. This opens the phone's share sheet, or copies the link.
+  if (b.dataset.send) {
+    const url = `https://gavinpobrien.com/?utm_source=phone&utm_medium=share&utm_campaign=${b.dataset.send}#${b.dataset.send}/prompts`, words = b.textContent;
+    if (navigator.share) { try { await navigator.share({title: `${PROJECTS[b.dataset.send].name}: build your own`, url}); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied. Paste it in an email to yourself'; $('said').textContent = 'Link copied'; }
+    catch { b.textContent = 'On your computer, open gavinpobrien.com/prompts'; }
+    setTimeout(() => { b.textContent = words; $('said').textContent = ''; }, 5000);
+    return;
   }
   if (!b.classList.contains('copy')) return;
   const pre = b.previousElementSibling;
