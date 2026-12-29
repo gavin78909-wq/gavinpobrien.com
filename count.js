@@ -57,7 +57,7 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
     if (copy) count('copy_prompt', copy.closest('section')?.querySelector('h3')?.textContent || 'prompt');
     if (!link) return;
     if (link.protocol === 'mailto:') count('email_tap', 'support');
-    else if (link.hostname === 'apps.apple.com') count('app_store_tap', 'Progressive Overload');
+    else if (link.hostname === 'apps.apple.com') count('app_store_tap', link.pathname.includes('6852321351') ? 'Laid Out' : 'Progressive Overload');
     else if (link.hostname !== location.hostname) count('link_tap', link.hostname + link.pathname);
   }, true);
   document.addEventListener('toggle', e => {
