@@ -37,7 +37,7 @@ if (location.hostname === 'gavinpobrien.com' && !navigator.webdriver && !store.m
     if (location.pathname !== '/') return [location.pathname, document.title.split(' | ')[0]];
     const [id, part] = location.hash.slice(1).split('/');
     if (Object.hasOwn(projects, id)) { const guide = part === 'prompts' && projects[id].steps; return [`/${id}/${guide ? 'prompts/' : ''}`, projects[id].name + (guide ? ' prompts' : '')]; }
-    return ({prompts: ['/prompts/', 'Copy the prompts'], watch: ['/watch/', 'Watch me build'], testers: ['/testers/', 'Try my next apps'], about: ['/about/', "Who's Gavin?"]})[id] || ['/', 'Home'];
+    return ({prompts: ['/prompts/', 'Copy the prompts'], watch: ['/watch/', 'Watch me build'], testers: ['/testers/', 'Test my apps'], about: ['/about/', "Who's Gavin?"]})[id] || ['/', 'Home'];
   };
   // The first page is already counted, unless it is a page inside the site, such as /#closet.
   let last = location.pathname;
