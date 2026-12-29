@@ -2,6 +2,8 @@
 // Without one, the page has no video row.
 // shot is optional: a row with one phone screenshot (label, hint, file, description).
 // facts is optional: only use it for numbers that were measured.
+// watch is optional: the small line under Watch the video.
+// guide is optional: the name of the prompts row, when the prompts build something other than the app on the page.
 // The logo on each tile is img/icons/<project>.svg, or the file named in icon. made is the "Built with" list (files in img/logos/).
 // toy is the thing people can play with at the top (see toys.js).
 // Everything on the project pages lives here. To add a project, copy one block and change the words.
@@ -159,14 +161,17 @@ const PROJECTS = {
   },
   training: {
     title: 'Train hard or take it easy?',
-    name: 'My training dashboard',
+    name: 'Orbit',
+    icon: 'orbit.webp',
     toy: 'training',
-    made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg'], ['Vercel', 'vercel.svg']],
-    intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. Now one page tells me how hard to go today.',
-    link: ['Try it with sample data', 'https://train-or-rest.vercel.app/?sample'],
-    shot: ['See my page', 'One day in December, on my phone', 'today.jpg', 'My training page on a phone. The readiness score is 84 out of 100 and it says Push.'],
+    made: [['Claude Code', 'claude.svg'], ['GitHub', 'github.svg']],
+    intro: 'I do ultramarathons and Ironman 70.3s, and my numbers were spread over different apps. So I built an iPhone app that puts them on one screen and tells you how hard to go today. It\'s free, and works with any watch or ring that syncs to Apple Health.',
+    store: 'https://apps.apple.com/app/apple-store/id6850057753?pt=128583208&amp;ct=website&amp;mt=8',
+    screens: [['orbit-today.webp', 'The Today screen with sample data: readiness 87 out of 100, Ready'], ['orbit-train.webp', 'A week of training in the app, with four of six sessions done'], ['orbit-health.webp', 'Sleep and heart rate variability charts in the app']],
     reel: 'DhMP3jzNiBg',
-    need: 'You need a Garmin watch, a computer, a free GitHub account and a paid monthly Claude plan that includes Claude Code. No coding. You get the same page I use, filled with your own numbers. The lifting cards need an app Claude can read, and my page also has a street map behind the route, which I left out of yours for privacy.',
+    watch: 'The dashboard Orbit started as',
+    guide: 'Build your own dashboard',
+    need: 'Orbit started as a web page of my own Garmin numbers. These steps build that page for you, not the app. You need a Garmin watch, a computer, a free GitHub account and a paid monthly Claude plan that includes Claude Code. No coding. You get the same page I use, filled with your own numbers. The lifting cards need an app Claude can read, and my page also has a street map behind the route, which I left out of yours for privacy.',
     steps: [
       ['Copy my template', 'This is the page I use, without my data. <a href="https://gavin78909-wq.github.io/athlete-dashboard/demo/">Here it is with made-up numbers</a>. GitHub is a free site that stores project files. Open <a href="https://github.com/gavin78909-wq/athlete-dashboard">my template</a>, choose Use this template, then Create a new repository. Pick Private.', ''],
       ['Hand it to Claude', 'Go to claude.ai/code, connect GitHub, choose the copy you just made, and paste this.', 'Set up my training dashboard. Follow CLAUDE.md.'],
@@ -174,9 +179,8 @@ const PROJECTS = {
       ['Connect your watch', 'Claude shows you where to make a Garmin key, which is a long password for your own data. If Garmin asks how long the key should last, pick a year. Save it only in the settings box Claude links to. Never paste it in the chat. If Claude asks to connect to Garmin\'s website, say yes.', ''],
       ['Make it yours', 'When it is done you get a private link, and it updates every morning. If your watch is new, it needs about 30 nights to learn what is normal for you. After that, just ask for changes.', 'I signed up for a new race: [NAME] on [DATE], [DISTANCE]. Update my plan, and tell me which weeks changed.'],
     ],
-    wrong: ['On my phone, the menu covered the top of every screen.', 'The daily refresh stopped one morning because it had lost access to my lifting app.', 'My own Garmin key only works for me. Letting other people sign in needs a separate approval.'],
-    more: [['Test Orbit, my iPhone training app', '#testers']],
-    credit: 'The numbers on my phone screen are my own, from December 2026. The page you can try uses sample data. Not affiliated with Garmin.',
+    more: [['Test new versions first', '#testers']],
+    credit: 'The app screens show sample data. Orbit is a training aid, not a medical device. App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. Not affiliated with Garmin.',
   },
   pint: {
     title: 'Where can I get a\u00a0$5\u00a0beer?',

@@ -22,17 +22,17 @@ const TOYS = {
     draw();
   },
 
-  // The same scoring my dashboard uses. It opens on my own morning, December 23, 2026.
+  // The same scoring Orbit uses (orbit-app, Shared/Engine.swift, readiness). If the app's rule changes, change it here.
   training(box) {
-    const signs = [['Heart rate variability', 3, 0], ['Resting heart rate', 2, 0], ['Sleep', 2, 2], ['Recent training', 1.5, 0], ['Easy run pace', 1, 0]];
-    const words = ['Good', 'So-so', 'Bad'], points = [100, 62, 25];
-    const lines = {'Push': 'A hard session is fine today.', 'Maintain': 'Train as planned, nothing extra.', 'Train easy': 'Keep it short and easy.', 'Rest': 'Rest, or move very lightly.'};
+    const signs = [['Heart rate variability', 3, 0], ['Resting heart rate', 2, 0], ['Sleep', 3, 2], ['Recent training', 2, 0]];
+    const words = ['Good', 'Watch', 'Poor'], points = [100, 55, 15];
+    const lines = {'Ready': 'A hard session is fine today.', 'Maintain': 'Train as planned, nothing extra.', 'Train easy': 'Keep it short and easy.', 'Rest': 'Rest, or move very lightly.'};
     box.innerHTML = `<div class="score"><b></b><div role="status"><strong></strong><p></p></div></div>
-<ul class="signs">${signs.map(([n], i) => `<li><button type="button" data-i="${i}"><span>${n}</span><em></em><i aria-hidden="true"><u></u><u></u><u></u></i></button></li>`).join('')}</ul><p class="hint">This was my morning on December 23, 2026, after three short nights. Tap any line to change it.</p>`;
+<ul class="signs">${signs.map(([n], i) => `<li><button type="button" data-i="${i}"><span>${n}</span><em></em><i aria-hidden="true"><u></u><u></u><u></u></i></button></li>`).join('')}</ul><p class="hint">Three short nights, and everything else looks good. Tap any line to change it. The app uses the same scoring.</p>`;
     const draw = () => {
-      const bad = signs.filter(s => s[2] === 2), body = signs.slice(0, 2).filter(s => s[2] === 2).length;
-      const verdict = bad.length >= 3 ? 'Rest' : bad.length === 2 ? 'Train easy' : body === 1 ? 'Maintain' : 'Push';
-      box.querySelector('b').textContent = Math.round(signs.reduce((t, s) => t + s[1] * points[s[2]], 0) / signs.reduce((t, s) => t + s[1], 0));
+      const score = Math.round(signs.reduce((t, s) => t + s[1] * points[s[2]], 0) / signs.reduce((t, s) => t + s[1], 0));
+      const verdict = score >= 80 ? 'Ready' : score >= 65 ? 'Maintain' : score >= 45 ? 'Train easy' : 'Rest';
+      box.querySelector('b').textContent = score;
       box.querySelector('strong').textContent = verdict;
       box.querySelector('.score p').textContent = lines[verdict];
       box.querySelectorAll('.signs button').forEach((b, i) => { b.dataset.level = signs[i][2]; b.querySelector('em').textContent = words[signs[i][2]]; });
