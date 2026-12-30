@@ -15,17 +15,13 @@ const SCENES = {
   pint: ['$5', '<img src="img/scene/pint.webp" alt="" width="362" height="665">'],
   dm: ['2027', '<span class="dms"><span>2027 please</span><span>Hey, thanks for the comment. You can find all the prompts here.</span></span>'],
 };
-const scene = n => `<span class="scene ${n}" aria-hidden="true"><b style="--n:${SCENES[n][0].length}">${SCENES[n][0]}</b>${n === 'closet' ? `<b class="short" style="--n:3">${day.slice(0, 3)}</b>` : ''}${SCENES[n][1]}</span>`;
+const TALL = {gym: '140<br>lb', closet: day.slice(0, 3)}; // the word for tall, narrow spaces
+const scene = n => `<span class="scene ${n}" aria-hidden="true"><b style="--n:${SCENES[n][0].length}">${SCENES[n][0]}</b>${TALL[n] ? `<b class="short" style="--n:3">${TALL[n]}</b>` : ''}${SCENES[n][1]}</span>`;
 const words = n => `<strong>${PROJECTS[n].name}</strong><small>${PROJECTS[n].title}${PROJECTS[n].note ? ` ${PROJECTS[n].note}` : ''}</small>`;
-// Three looks for the home page while Gavin picks one.
-const LOOK = window.LOOK || 'stage';
+// Two looks for the home page while Gavin picks one. All five projects get the same space in both.
+const LOOK = window.LOOK || 'lineup';
 document.documentElement.dataset.look = LOOK;
-const front = {
-  stage: () => `<div class="slides" id="slides" tabindex="-1">${names.map(n => `<a class="slide w-${n}" href="#${n}" data-to="${n}">${scene(n)}<span class="cap">${words(n)}<i class="btn">Try it</i></span></a>`).join('')}</div>
-<div class="dock" role="group" aria-label="Pick a project">${names.map(n => `<button type="button" data-go="${n}" aria-label="${PROJECTS[n].name.replaceAll('\u00a0', ' ')}">${thing(n)}</button>`).join('')}</div>`,
-  bands: () => names.map(n => `<a class="band w-${n}" href="#${n}" data-to="${n}">${scene(n)}<span class="cap">${words(n)}<i class="btn">Try it</i></span></a>`).join(''),
-  wall: () => `<div class="wall">${names.map(n => `<a class="tile w-${n}" href="#${n}" data-to="${n}">${scene(n)}<span class="cap">${words(n)}</span></a>`).join('')}</div>`,
-};
+const front = `<ul class="all">${names.map(n => `<li class="w-${n}"><a href="#${n}" data-to="${n}">${scene(n)}<span class="cap">${words(n)}</span></a></li>`).join('')}</ul>`;
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
 
@@ -44,8 +40,8 @@ ${p.screens ? `<section class="screens" aria-label="Screens from the app" tabind
 
 // The header matches whatever color is under it.
 const paint = () => {
-  const c = $('project').hidden ? $('front').className : `w-${was}`;
-  document.body.dataset.w = c || '';
+  const c = was && `w-${was}`;
+  document.body.dataset.w = c;
   // Social logos go one color on the bright pages, so they stay readable.
   document.querySelectorAll('.social img').forEach(i => { i.src = i.src.replace(/(-white)?\.svg/, c ? '-white.svg' : '.svg'); });
   document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
@@ -60,7 +56,7 @@ const draw = () => {
   document.title = p ? `${p.name.replaceAll('\u00a0', ' ')} | Gavin O'Brien` : id === 'about' ? "About | Gavin O'Brien" : title;
   document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
   scrollTo(0, p ? 0 : from ? homeY : scrollY);
-  if (LOOK === 'stage' || p) setTimeout(paint);  if (!p && LOOK !== 'stage') document.body.dataset.w = '';
+  paint();
   if (p) {
     $('project').innerHTML = page(id, p); TOYS[p.toy]($('toy'));
     $('project').querySelector('.lead .scene').classList.add('fly');
@@ -82,25 +78,7 @@ const show = () => {
   (to?.firstElementChild || document.querySelector('main:not([hidden]) .lead .scene'))?.classList.add('fly');
   document.startViewTransition(draw);
 };
-$('things').innerHTML = front[LOOK]();
-// The page takes the color of the project in the middle of the screen.
-if (LOOK === 'stage') {
-  const s = $('slides'), dots = [...$('things').querySelectorAll('[data-go]')];
-  const go = i => s.scrollTo({left: s.children[i].offsetLeft, behavior: still.matches ? 'auto' : 'smooth'});
-  const at = () => {
-    const i = Math.max(0, Math.min(names.length - 1, Math.round(s.scrollLeft / (s.clientWidth || 1))));
-    $('front').className = `w-${names[i]}`;
-    dots.forEach((d, j) => d.setAttribute('aria-pressed', i === j));
-    [...s.children].forEach((c, j) => { c.tabIndex = i === j ? 0 : -1; c.classList.toggle('on', i === j); });
-    paint();
-  };
-  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-  $('things').addEventListener('keydown', e => {
-    const i = dots.findIndex(d => d.getAttribute('aria-pressed') === 'true'), to = i + (e.key === 'ArrowRight') - (e.key === 'ArrowLeft');
-    if (to !== i && dots[to]) { e.preventDefault(); go(to); if (dots.includes(document.activeElement)) dots[to].focus({preventScroll: true}); }
-  });
-  s.addEventListener('scroll', at, {passive: true}); addEventListener('resize', at); setTimeout(at);
-}
+$('things').innerHTML = front;
 $('guides').innerHTML = GUIDES.map(([n, name]) => `<a class="row" href="/guides/${n}/"><span>${name}<small>${PROJECTS[n].steps.length} steps</small></span></a>`).join('');
 $('reels').innerHTML = REELS.map(([code, name]) => row(name, '', reel(code, name))).join('');
 addEventListener('hashchange', show); draw(); ready = true;
