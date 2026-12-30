@@ -126,13 +126,13 @@ footer{background:var(--ink);color:var(--bg);padding:14px var(--side);display:fl
 .scene b{position:absolute;inset:0;display:grid;place-items:center;font:700 min(118cqh,calc(222cqw/var(--n)))/.8 var(--big);letter-spacing:-.02em;color:var(--pop);white-space:nowrap}
 .scene.closet b{font-size:min(80cqh,calc(225cqw/var(--n)))}
 .scene img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 14px 14px rgb(0 0 0/.28))}
-.scene.gym img{height:min(100%,100cqw)}
+.scene.gym img{height:auto;width:min(96cqw,118cqh);bottom:2%}
 .scene.training img{height:94%}.scene.pint img{height:min(82%,70cqw);bottom:3%;left:auto;right:max(4cqw,50cqw - 58cqh);translate:0}.scene .short{display:none}
 .dms{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4cqh;width:min(78cqw,86cqh);margin:auto;font:500 clamp(12px,min(5.4cqh,5cqw),26px)/1.3 Barlow,sans-serif;color:#161616}
 .dms span{background:#fff;padding:.75em 1.1em;border-radius:1.3em 1.3em 1.3em .3em;max-width:84%;width:fit-content;box-shadow:0 14px 26px rgb(0 0 0/.24);rotate:-3deg}
 .dms span+span{align-self:flex-end;border-radius:1.3em 1.3em .3em 1.3em;background:#161616;color:#fff;rotate:2deg}
 .scene.dm b{color:#fff}
-@container (max-aspect-ratio:3/2){.scene.closet b{display:none}.scene.closet .short{display:grid;font-size:min(96cqh,66cqw);align-items:start;padding-top:2cqh}.scene.closet img{height:min(80%,112cqw);left:77%}.scene.gym img{height:min(94%,90cqw)}.scene.gym b{padding-bottom:16cqh}.scene.training b{padding-bottom:8cqh}
+@container (max-aspect-ratio:3/2){.scene.closet b{display:none}.scene.closet .short{display:grid;font-size:min(96cqh,66cqw);align-items:start;padding-top:2cqh}.scene.closet img{height:min(80%,112cqw);left:77%}.scene.gym img{width:min(100cqw,130cqh)}.scene.gym b{padding-bottom:min(22cqh,calc(100cqh - 86cqw))}.scene.training b{padding-bottom:8cqh}
 .scene.dm b{align-items:start;padding-top:12cqh}.dms{justify-content:end;padding-bottom:6cqh;width:86cqw}}
 .cap{display:block}.cap strong{display:block;font:700 clamp(32px,4.4vw,64px)/.95 var(--big);text-wrap:balance}.cap small{display:block;color:inherit;font-size:clamp(17px,1.6vw,22px);line-height:1.3;margin-top:6px}.cap .btn{font-style:normal}
 

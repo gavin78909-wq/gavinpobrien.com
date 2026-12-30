@@ -9,10 +9,10 @@ const shelf = list => `<ul class="shelf">${list.map(n => `<li><a href="#${n}" da
 // The picture that belongs to each project: one true thing standing in front of one huge word.
 const day = new Date().toLocaleDateString('en-US', {weekday: 'long'});
 const SCENES = {
-  gym: ['140', '<img src="img/scene/lift.webp" alt="" width="754" height="768">'],
+  gym: ['140', '<img src="img/scene/weights.webp" alt="" width="860" height="383">'],
   closet: [day, '<img src="img/scene/outfit.webp" alt="" width="370" height="956">'],
   training: ['87', '<img src="img/scene/run.webp" alt="" width="430" height="673">'],
-  pint: ['$5', '<img src="img/scene/pint.webp" alt="" width="382" height="692">'],
+  pint: ['$5', '<img src="img/scene/pint.webp" alt="" width="362" height="665">'],
   dm: ['2027', '<span class="dms"><span>2027 please</span><span>Hey, thanks for the comment. You can find all the prompts here.</span></span>'],
 };
 const scene = n => `<span class="scene ${n}" aria-hidden="true"><b style="--n:${SCENES[n][0].length}">${SCENES[n][0]}</b>${n === 'closet' ? `<b class="short" style="--n:3">${day.slice(0, 3)}</b>` : ''}${SCENES[n][1]}</span>`;
