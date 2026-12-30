@@ -18,9 +18,7 @@ const SCENES = {
 const TALL = {gym: '140<br>lb', closet: day.slice(0, 3)}; // the word for tall, narrow spaces
 const scene = n => `<span class="scene ${n}" aria-hidden="true"><b style="--n:${SCENES[n][0].length}">${SCENES[n][0]}</b>${TALL[n] ? `<b class="short" style="--n:3">${TALL[n]}</b>` : ''}${SCENES[n][1]}</span>`;
 const words = n => `<strong>${PROJECTS[n].name}</strong><small>${PROJECTS[n].title}${PROJECTS[n].note ? ` ${PROJECTS[n].note}` : ''}</small>`;
-// Two looks for the home page while Gavin picks one. All five projects get the same space in both.
-const LOOK = window.LOOK || 'lineup';
-document.documentElement.dataset.look = LOOK;
+// Home: five posters, all the same size, so no project leads.
 const front = `<ul class="all">${names.map(n => `<li class="w-${n}"><a href="#${n}" data-to="${n}">${scene(n)}<span class="cap">${words(n)}</span></a></li>`).join('')}</ul>`;
 const reel = (code, name) => `<iframe data-src="https://www.instagram.com/reel/${code}/embed/" title="${name}" allowfullscreen></iframe><p><a href="https://www.instagram.com/reel/${code}/">Watch it on Instagram</a></p>`;
 const row = (name, hint, inside, id = '') => `<details${id && ` id="${id}"`}><summary><span>${name}${hint && `<small>${hint}</small>`}</span></summary><div class="in">${inside}</div></details>`;
