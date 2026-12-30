@@ -146,6 +146,66 @@ Test it against a pretend Instagram first. Don't contact the real Instagram at a
 Then walk me through Meta's setup one click at a time. Check Meta's current docs first, because the screens change. I need a creator or business account, a Meta developer app with the Instagram use case, and a key that can read my posts and comments, reply, and send messages. It's only for my own account.
 
 Before going live, remind me to turn off ManyChat or any other auto-reply, so nobody gets two DMs. Then have me comment from a second account and check that the DM arrived.`;
+// The launch video prompt. It comes from how the Orbit film was made, plus a test film for Progressive Overload on December 30, 2026.
+const FILM_PROMPT = `Make me a launch video for my app, like the ones big tech companies put out: 3D, fast, polished, no voiceover. You'll build it as code. Make a 3D web page that can draw any moment of the film, take a picture of every frame, and join the pictures into a video. I can't code, so do all of it yourself and explain things in plain words.
+
+START HERE
+Look at everything in this folder: real screenshots of my app, my logo, and maybe a video whose style I like. If there is a video, pull frames from it and work out what makes it good: how long each shot lasts, how things move, how few words it uses. Copy its energy, never its words, logo or pictures.
+Then send me one message and wait. Ask me:
+- what the app is called, who it's for, and the one thing it does for them
+- the last line of the video, such as "Free on the App Store"
+- tall for Instagram, wide for a computer or YouTube, or both
+In the same message, list the free tools you need to install in this folder, with sizes, and ask for one yes.
+
+RULES
+- Only real screens. Never invent a screen, a number, a feature or a review. If a screenshot doesn't fit the story, ask me for a better one.
+- If a screenshot shows a real name, email, location or anything private, stop and tell me.
+- Use no other company's logo unless I put it in this folder.
+- Free tools only. Never post or upload anything.
+- Save this message as PLAN.md and keep a checklist in PROGRESS.md, so you can carry on if the chat stops.
+
+STAGE 1: THE STORY
+Write a shot list for 20 to 30 seconds, 6 to 9 shots. For each one: the time, the words, which screen, what moves, and how it turns into the next shot.
+- The first 2 seconds show a problem people know or the best thing the app does. Something is already moving.
+- Say what each feature does for the person, not what it's called. "Know what to lift next", not "Smart progression engine".
+- Five words on screen at most, and one place to look at a time.
+- Quick but not frantic. Every line stays up long enough to read twice.
+- My app's logo and name come last.
+- Put the big moments on a 120 beats a minute grid (a beat every half second), so a song will fit later.
+Show me the list as a table and wait for my yes.
+
+STAGE 2: THE LOOK
+- Turn my logo into the world of the film. Take its shape and colors, make them solid 3D objects, and use them everywhere: something to fly through, something that spins behind the phone, something that comes together as the logo at the end.
+- Put my full screens on a 3D phone with a metal edge, round corners and a band of light that slides over the glass. Cut single cards and numbers out of my screenshots and float them in front.
+- A dark background with slow color in it, my app's own font or one bold clean one, and soft reflections on the 3D objects.
+- One move carries each shot into the next: fly through the ring, dive into the screen, turn the phone into the next object. No slides, no fades to black.
+- Everything starts fast and lands softly. Nothing moves at one steady speed and nothing stands completely still.
+
+STAGE 3: BUILD IT
+- Use three.js, with one function that draws the exact picture for any second. No clocks and no unseeded randomness, so the same second always looks the same.
+- Take the pictures with Playwright and Chromium, and join them with FFmpeg (the ffmpeg-static package). 30 frames a second, H.264, yuv420p, 1080 by 1920 for tall and 1920 by 1080 for wide. Lay out tall and wide separately. Don't crop one to make the other.
+- Motion blur makes it look expensive. Draw each frame as the average of at least 8 moments spread over about 60% of the frame's time, and more when the camera moves fast, or you'll see separate copies.
+- A number that counts up changes once per frame, never inside the blur, or it smears.
+- Put a soft glow on the brightest reflections only. Words never glow.
+- Nothing bright passes behind words.
+- In tall, keep words and logos out of the top 15%, the bottom 35% and the outer 10% on each side, where Instagram puts its buttons.
+Draw a small, quick version first. Then make the first 9 seconds at full quality, check it with the list in stage 5, open it for me and wait for my notes before you build the rest.
+
+STAGE 4: THE SOUND
+Make the sound effects yourself in code, from noise and simple tones, so there is nothing to license: a whoosh on camera moves, a low hit when something lands, soft ticks while a number counts, a rise before the logo. Line each one up with the exact frame. Keep them quiet and leave out cheap dings. No music, because I'll add a song.
+
+STAGE 5: CHECK YOUR OWN WORK
+Do this on the finished video file, every time, before you show me. Pull two frames a second into one picture and look at it. Then look at every shot with words at full size. Fix anything on this list and check again:
+- words that are blurry, cut off, misspelled, too small, or covering each other or the phone
+- something bright or busy behind words
+- a card that hides the part of the screen that matters
+- a stretched phone or a fuzzy screenshot
+- an empty frame, a flash that hurts, or a first frame that is black
+- a shot that sits still, or one that's gone before you can read it
+Tell me what you found and fixed.
+
+HAND IT OVER
+Save launch-tall.mp4 and launch-wide.mp4 in this folder, plus one good still for the cover. Write NOTES.md so a new chat can change a word, a color or a shot without starting over. Then open the video for me.`;
 const PROJECTS = {
   gym: {
     title: 'Am I\u00a0getting stronger?',
@@ -253,7 +313,23 @@ const PROJECTS = {
     credit: 'Not affiliated with Instagram, Meta or ManyChat. ManyChat prices checked in December 2026.',
   },
 };
+// Guides that aren't an app of mine, so they have no poster and no project page. Same fields as a project's guide.
+const EXTRA_GUIDES = {
+  film: {
+    name: 'Launch video',
+    need: 'This is a starter prompt based on how my Orbit video was made, not my exact messages. You need a computer, a paid monthly Claude plan that includes Claude Code, and an app, website or product with real pictures of it. No coding and no video editor. Claude installs free tools in your folder.',
+    steps: [
+      ['Get your screens', 'Take 4 to 8 screenshots of your app, looking its best. Use made-up data, with no real names, emails or places. Add your logo as a picture, the biggest one you have. Put it all in a new folder on your computer called Launch Video.', ''],
+      ['Find a video you love', 'This is the step that matters most. My whole first message was "Make a launch video like this for orbit" with a link to <a href="https://www.instagram.com/reel/Dhhxrs7OSXS/">this reel</a>, which was my inspiration. Record your screen while yours plays, and save the recording in the same folder. Claude studies how it moves and makes something new for you.', ''],
+      ['Open Claude Code', 'Install the <a href="https://claude.com/download">Claude app</a> on your computer, sign in and click Code at the top. Under the message box, pick Local, then Open folder, and choose your Launch Video folder.', ''],
+      ['Paste the prompt', 'Claude looks at your screens, asks a few questions and writes the story shot by shot. Read that part slowly. Changing a line in a table takes a second, and changing it in a finished video takes a lot longer.', FILM_PROMPT],
+      ['Be picky', 'Claude shows you the first 9 seconds before it makes the rest. Your taste is the part it can\'t do. These are the notes that made mine better, so start here and add your own.', 'Watch it again like someone who has never heard of my app, and fix these:\n- Show what I get out of it sooner.\n- For each feature, say what it does for me, in fewer words.\n- Give me one place to look at a time.\n- Keep it quick, but not frantic.\n- Save the logo for the very end.\nThen tell me the weakest shot and make it better.'],
+      ['Add a song', 'The video comes with sound effects and no music. Add a song when you post it, in Instagram or any editing app. The big moments are timed for songs at 120 beats a minute, so pick one around that speed and slide it until the first drop lands on a big moment.', ''],
+      ['If it stops', 'Long builds can hit your plan\'s limit. Wait until it resets, then paste this in the same chat.', 'Keep going. Read PLAN.md and PROGRESS.md in this folder and carry on from where you stopped.'],
+    ],
+  },
+};
 // The prompt guides on the home page: which project, and what you end up with.
-const GUIDES = [['closet', 'A closet that picks your outfit'], ['dm', 'DMs that send your link by themselves'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of cheap drinks in your city']];
+const GUIDES = [['film', 'A launch video for your app'], ['closet', 'A closet that picks your outfit'], ['dm', 'DMs that send your link by themselves'], ['training', 'A training dashboard from your Garmin'], ['pint', 'A map app of cheap drinks in your city']];
 // Reels on the home page: the code from the Instagram link, and a short title.
 const REELS = [['DhiuKabBcit', 'Build your own closet'], ['Dhbo8lHh9V_', 'Claude picks my outfits'], ['DhTV2zjvFF8', 'My laptop lasted one day'], ['DhMP3jzNiBg', 'My training dashboard'], ['DhJTEu8MypS', 'Know if you got stronger']];
