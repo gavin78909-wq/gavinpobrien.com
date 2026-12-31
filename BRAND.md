@@ -15,6 +15,7 @@ Read this before changing the design.
 - **Strava:** one outlined button in Who's Gavin, with the official orange mark (`strava.svg`) as it is. The link is the profile only, never a single run, because run pages carry a map.
 - **Project colors:** in `style.css` under "One color world per project", taken from each logo. Teal, yellow, navy, blue and red-orange. They fill the posters and the top of each project, guide and support page. Reading parts, forms and prompts stay on the neutral page color.
 - **Posters:** `SCENES` in `site.js`, with the pictures in `img/scene/`. The guide pages have their own copy in `scripts/guides.mjs`. No 3D models on the home page (Gavin, 2026-12-29). `outfit` is made from the closet's own pictures. `run` is Gavin, with the race number blanked. `weights` (rawpixel 5944299, CC0) and `pint` (Unsplash p2KA3Q2lfSw, Jonas Jacobsson, free license) are stock and can be swapped for Gavin's own.
+- **Launch video guide:** near-black `#101012`, with the real film where the other guides have a picture. It has no poster on the home page, because it isn't an app.
 - **Share pictures:** `img/preview.jpg` and `img/share/` show the same posters. Make new ones when a poster changes.
 - **Home page top:** photo, name and the three social logos in the header, then the headline on one line (two on phones), one sentence, and the posters.
 - **Buttons:** one black button per view, for the page's main action, under the intro. A second button there is outlined. Buttons inside a toy are outlined.

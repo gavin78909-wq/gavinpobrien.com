@@ -77,7 +77,7 @@ const show = () => {
   document.startViewTransition(draw);
 };
 $('things').innerHTML = front;
-$('guides').innerHTML = GUIDES.map(([n, name]) => `<a class="row" href="/guides/${n}/"><span>${name}<small>${PROJECTS[n].steps.length} steps</small></span></a>`).join('');
+$('guides').innerHTML = GUIDES.map(([n, name]) => `<a class="row" href="/guides/${n}/"><span>${name}<small>${(PROJECTS[n] || EXTRA_GUIDES[n]).steps.length} steps</small></span></a>`).join('');
 $('reels').innerHTML = REELS.map(([code, name]) => row(name, '', reel(code, name))).join('');
 addEventListener('hashchange', show); draw(); ready = true;
 
